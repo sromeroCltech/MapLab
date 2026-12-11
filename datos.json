@@ -6,10 +6,10 @@
       "name": "Estante Componentes Pasivos",
       "type": "estante",
       "color": "indigo",
-      "x": 60,
-      "y": 60,
-      "w": 260,
-      "h": 90,
+      "x": 30,
+      "y": 130,
+      "w": 130,
+      "h": 140,
       "rotation": 0,
       "notes": "Pared norte — componentes discretos y pasivos.",
       "levels": [
@@ -103,9 +103,9 @@
       "name": "Estante Microcontroladores y Sensores",
       "type": "estante",
       "color": "sky",
-      "x": 380,
-      "y": 60,
-      "w": 280,
+      "x": 30,
+      "y": 30,
+      "w": 380,
       "h": 90,
       "rotation": 0,
       "notes": "Placas de desarrollo, sensores y módulos.",
@@ -183,38 +183,59 @@
     {
       "id": "item_gab_1",
       "code": "GAB-1",
-      "name": "Gabinete Herramientas e Instrumentación",
+      "name": "Gabinete azul de skl 180 y banda STM",
       "type": "gabinete",
-      "color": "emerald",
-      "x": 740,
-      "y": 60,
-      "w": 170,
-      "h": 110,
+      "color": "sky",
+      "x": 500,
+      "y": 170,
+      "w": 250,
+      "h": 70,
       "rotation": 0,
-      "notes": "Instrumentos de medición y soldadura.",
+      "notes": "partes electronicas y mecanicas SKL180",
       "levels": [
         {
           "id": "lvl_g1",
-          "name": "Cajón 1 (Medición)",
+          "name": "nivel 1 gabinete",
           "boxes": [
             {
               "id": "box_g1_1",
               "code": "G1-01",
-              "name": "Equipos Portátiles",
+              "name": "Bisagras 40*40",
               "components": [
                 {
-                  "id": "cmp_14",
-                  "name": "Multímetro Digital UNI-T UT61E",
-                  "qty": 4,
-                  "category": "Instrumento",
-                  "notes": "Verificar fusible 400mA"
-                },
+                  "id": "cmp_mxj5llfr_qetpr",
+                  "name": "Bisagras 40*40",
+                  "qty": 10,
+                  "category": "mecanico SKL180",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5jzd4_ti02p",
+              "code": "G1-02",
+              "name": "Cables USB impresora T8",
+              "components": [
                 {
-                  "id": "cmp_15",
-                  "name": "Cautín Estación 60W",
-                  "qty": 5,
-                  "category": "Soldadura",
-                  "notes": "Con esponja y soporte"
+                  "id": "cmp_mxj5mspy_06gtg",
+                  "name": "Cables USB impresora T8",
+                  "qty": 15,
+                  "category": "cables",
+                  "notes": "Cable ponchado y sin ponchar"
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5ngye_o1j12",
+              "code": "G1-03",
+              "name": "Correas dentadas",
+              "components": [
+                {
+                  "id": "cmp_mxj5nzty_86q4t",
+                  "name": "correas dentadaas",
+                  "qty": 1,
+                  "category": "mecanico SKL180",
+                  "notes": "varias correas"
                 }
               ]
             }
@@ -222,26 +243,171 @@
         },
         {
           "id": "lvl_g2",
-          "name": "Cajón 2 (Prototipado)",
+          "name": "nivel 2 gabinete",
           "boxes": [
             {
               "id": "box_g2_1",
               "code": "G2-01",
-              "name": "Cables y Protoboards",
+              "name": "Fusibles",
               "components": [
                 {
                   "id": "cmp_16",
-                  "name": "Protoboard 830 puntos",
-                  "qty": 18,
-                  "category": "Prototipado",
-                  "notes": "Revisar continuidad"
+                  "name": "Fusibles 3A",
+                  "qty": 10,
+                  "category": "electronica",
+                  "notes": ""
                 },
                 {
                   "id": "cmp_17",
-                  "name": "Cables Jumper Dupont M-M / M-H",
+                  "name": "Fusibles 10A",
                   "qty": 30,
-                  "category": "Cableado",
-                  "notes": "Paquetes x40"
+                  "category": "electronica",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj5qf1p_x3o7d",
+                  "name": "Fusibles 1A",
+                  "qty": 12,
+                  "category": "electronica",
+                  "notes": "varios"
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5olba_4ppgz",
+              "code": "G2-02",
+              "name": "Cadena plastica porta cables",
+              "components": [
+                {
+                  "id": "cmp_mxj5rn05_7kkq0",
+                  "name": "cadena 7*7",
+                  "qty": 1,
+                  "category": "mecanico SKL180",
+                  "notes": "varios trozos"
+                },
+                {
+                  "id": "cmp_mxj5s34l_g2ze8",
+                  "name": "cadena 10*10",
+                  "qty": 1,
+                  "category": "mecanico SKL180",
+                  "notes": "varios"
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5sj2t_e1art",
+              "code": "G2-03",
+              "name": "Power Swich",
+              "components": [
+                {
+                  "id": "cmp_mxj5t0f1_l1tug",
+                  "name": "Power Swich",
+                  "qty": 7,
+                  "category": "electronica",
+                  "notes": "entrada voltaje con interruptor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxj5task_2axjh",
+          "name": "Nivel 3 gabinete",
+          "boxes": [
+            {
+              "id": "box_mxj5u9uk_yfvfc",
+              "code": "G3-01",
+              "name": "Cables para arduino",
+              "components": [
+                {
+                  "id": "cmp_mxj5urz8_playh",
+                  "name": "cables cortos y largos arduino",
+                  "qty": 10,
+                  "category": "electronica",
+                  "notes": "varios"
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5v7bw_p41jz",
+              "code": "G3-02",
+              "name": "lectores",
+              "components": [
+                {
+                  "id": "cmp_mxj5vsfg_vr2bu",
+                  "name": "Lectores codigos de barras",
+                  "qty": 5,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5wi3w_bam40",
+              "code": "G3-03",
+              "name": "Conectores ponchados",
+              "components": [
+                {
+                  "id": "cmp_mxj5x22b_ctib4",
+                  "name": "Conectores para ponchar 2-3 pines",
+                  "qty": 10,
+                  "category": "electronica",
+                  "notes": "varios"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxj5xau3_q5xaf",
+          "name": "Nivel 4 gabinete",
+          "boxes": [
+            {
+              "id": "box_mxj5xkyz_rmtfl",
+              "code": "G4-01",
+              "name": "Motores nema",
+              "components": [
+                {
+                  "id": "cmp_mxj5y4yb_005a5",
+                  "name": "motor nema 24",
+                  "qty": 4,
+                  "category": "motores",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5ypbn_11la9",
+              "code": "G4-02",
+              "name": "Cables USB, macho macho",
+              "components": [
+                {
+                  "id": "cmp_mxj5z90r_6yz9e",
+                  "name": "cable USB macho macho",
+                  "qty": 8,
+                  "category": "cables",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj5zqar_xoyje",
+              "code": "G4-03",
+              "name": "Boton Stop, Selector",
+              "components": [
+                {
+                  "id": "cmp_mxj608kj_2xhcs",
+                  "name": "Boton STOP NO, NC",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj60jm3_zffob",
+                  "name": "Selector 2P NO, NC",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
                 }
               ]
             }
@@ -254,11 +420,11 @@
       "code": "MESA-1",
       "name": "Mesa Central de Pruebas y Soldadura",
       "type": "mesa",
-      "color": "amber",
-      "x": 240,
-      "y": 300,
-      "w": 440,
-      "h": 150,
+      "color": "rose",
+      "x": 430,
+      "y": 40,
+      "w": 390,
+      "h": 90,
       "rotation": 0,
       "notes": "Cuenta con 2 fuentes reguladas DC, osciloscopio de 100MHz y tapete antiestático.",
       "levels": []
@@ -276,6 +442,225 @@
       "rotation": 0,
       "notes": "Entrada al laboratorio de electrónica.",
       "levels": []
+    },
+    {
+      "id": "item_mxj4dmee_uwrvb",
+      "code": "ARM-1",
+      "name": "Armario 1",
+      "type": "armario",
+      "color": "rose",
+      "x": 30,
+      "y": 290,
+      "w": 120,
+      "h": 130,
+      "rotation": 0,
+      "notes": "",
+      "levels": [
+        {
+          "id": "lvl_mxj4dmee_aqdvp",
+          "name": "Repisa 1",
+          "boxes": []
+        }
+      ]
+    },
+    {
+      "id": "item_mxj4dwdg_0jjck",
+      "code": "ARM-2",
+      "name": "Armario 2",
+      "type": "armario",
+      "color": "slate",
+      "x": 30,
+      "y": 430,
+      "w": 120,
+      "h": 130,
+      "rotation": 0,
+      "notes": "",
+      "levels": [
+        {
+          "id": "lvl_mxj4dwdg_wuozf",
+          "name": "Repisa 1",
+          "boxes": []
+        }
+      ]
+    },
+    {
+      "id": "item_mxj4ephw_8pll9",
+      "code": "ARM-3",
+      "name": "Armario 3",
+      "type": "armario",
+      "color": "slate",
+      "x": 30,
+      "y": 570,
+      "w": 120,
+      "h": 100,
+      "rotation": 0,
+      "notes": "",
+      "levels": [
+        {
+          "id": "lvl_mxj4ephw_zz8cf",
+          "name": "Repisa 1",
+          "boxes": []
+        }
+      ]
+    },
+    {
+      "id": "item_mxj4frb0_4l4yc",
+      "code": "MESA-2",
+      "name": "Mesa de Trabajo 2",
+      "type": "mesa",
+      "color": "slate",
+      "x": 940,
+      "y": 70,
+      "w": 130,
+      "h": 580,
+      "rotation": 0,
+      "notes": "",
+      "levels": []
+    },
+    {
+      "id": "item_mxj4gbwk_qj5i3",
+      "code": "MESA-3",
+      "name": "Mesa de Trabajo 3",
+      "type": "mesa",
+      "color": "amber",
+      "x": 460,
+      "y": 270,
+      "w": 80,
+      "h": 320,
+      "rotation": 0,
+      "notes": "",
+      "levels": []
+    },
+    {
+      "id": "item_mxj53ovb_3jgeb",
+      "code": "ARM-4",
+      "name": "Armario 4 de la mesa",
+      "type": "armario",
+      "color": "rose",
+      "x": 440,
+      "y": 120,
+      "w": 370,
+      "h": 50,
+      "rotation": 0,
+      "notes": "",
+      "levels": [
+        {
+          "id": "lvl_mxj53ovb_zzvfg",
+          "name": "cajon 1",
+          "boxes": [
+            {
+              "id": "box_mxj55v06_phlpb",
+              "code": "Cajon1_me_tra",
+              "name": "cubre cables",
+              "components": [
+                {
+                  "id": "cmp_mxj56x26_f6o3h",
+                  "name": "cubre cables plasticos",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "enrollable, y de carro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxj550jz_u0u3n",
+          "name": "cajon 2",
+          "boxes": [
+            {
+              "id": "box_mxj58auu_5kxza",
+              "code": "Cajon 2",
+              "name": "Cables colores, termoencogible",
+              "components": [
+                {
+                  "id": "cmp_mxj5ahcd_7ueio",
+                  "name": "cable rojo",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "cables tableros de control"
+                },
+                {
+                  "id": "cmp_mxj5brle_qum98",
+                  "name": "cable azul",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "varios trozos"
+                },
+                {
+                  "id": "cmp_mxj5cbn3_kq0xb",
+                  "name": "cable amarillo",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "varios trozos"
+                },
+                {
+                  "id": "cmp_mxj5cmnz_ar6a7",
+                  "name": "cable verde",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "varios trozos"
+                },
+                {
+                  "id": "cmp_mxj5cwmg_f5k9e",
+                  "name": "cable naranja",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "varios trozos"
+                },
+                {
+                  "id": "cmp_mxj5db6g_qzqip",
+                  "name": "cable negro",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "varios trozos"
+                },
+                {
+                  "id": "cmp_mxj5e2e5_muvdi",
+                  "name": "termoencogible",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": "1.5 2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxj55967_qnr9w",
+          "name": "cajon 3",
+          "boxes": [
+            {
+              "id": "box_mxj5esqi_d5yw1",
+              "code": "cajon 3",
+              "name": "cautin cortafrios",
+              "components": [
+                {
+                  "id": "cmp_mxj5fbiq_y8rvo",
+                  "name": "cortafrios",
+                  "qty": 2,
+                  "category": "electronica",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj5fjhu_7htr2",
+                  "name": "cautin",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj5ft4i_q8avu",
+                  "name": "pelacables",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
