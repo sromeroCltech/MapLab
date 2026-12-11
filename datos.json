@@ -1,0 +1,281 @@
+{
+  "items": [
+    {
+      "id": "item_est_a",
+      "code": "EST-A",
+      "name": "Estante Componentes Pasivos",
+      "type": "estante",
+      "color": "indigo",
+      "x": 60,
+      "y": 60,
+      "w": 260,
+      "h": 90,
+      "rotation": 0,
+      "notes": "Pared norte — componentes discretos y pasivos.",
+      "levels": [
+        {
+          "id": "lvl_a1",
+          "name": "Nivel 1 (Superior)",
+          "boxes": [
+            {
+              "id": "box_a1_1",
+              "code": "A1-01",
+              "name": "Resistencias 1/4W",
+              "components": [
+                {
+                  "id": "cmp_1",
+                  "name": "Resistencia 220 Ω 1/4W",
+                  "qty": 120,
+                  "category": "Pasivo",
+                  "notes": "Para LEDs 5V"
+                },
+                {
+                  "id": "cmp_2",
+                  "name": "Resistencia 1 kΩ 1/4W",
+                  "qty": 85,
+                  "category": "Pasivo",
+                  "notes": "Uso general"
+                },
+                {
+                  "id": "cmp_3",
+                  "name": "Resistencia 10 kΩ 1/4W",
+                  "qty": 150,
+                  "category": "Pasivo",
+                  "notes": "Pull-up / Pull-down"
+                }
+              ]
+            },
+            {
+              "id": "box_a1_2",
+              "code": "A1-02",
+              "name": "Capacitores",
+              "components": [
+                {
+                  "id": "cmp_4",
+                  "name": "Capacitor Cerámico 100nF (104)",
+                  "qty": 200,
+                  "category": "Pasivo",
+                  "notes": "Desacoplo"
+                },
+                {
+                  "id": "cmp_5",
+                  "name": "Capacitor Electrolítico 100uF 25V",
+                  "qty": 40,
+                  "category": "Pasivo",
+                  "notes": "Filtrado fuente"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_a2",
+          "name": "Nivel 2 (Medio)",
+          "boxes": [
+            {
+              "id": "box_a2_1",
+              "code": "A2-01",
+              "name": "LEDs y Diodos",
+              "components": [
+                {
+                  "id": "cmp_6",
+                  "name": "LED 5mm Rojo / Verde / Azul",
+                  "qty": 90,
+                  "category": "Optoelectrónica",
+                  "notes": "Surtido"
+                },
+                {
+                  "id": "cmp_7",
+                  "name": "Diodo 1N4007",
+                  "qty": 60,
+                  "category": "Semiconductor",
+                  "notes": "Rectificador 1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item_est_b",
+      "code": "EST-B",
+      "name": "Estante Microcontroladores y Sensores",
+      "type": "estante",
+      "color": "sky",
+      "x": 380,
+      "y": 60,
+      "w": 280,
+      "h": 90,
+      "rotation": 0,
+      "notes": "Placas de desarrollo, sensores y módulos.",
+      "levels": [
+        {
+          "id": "lvl_b1",
+          "name": "Nivel 1 (Placas)",
+          "boxes": [
+            {
+              "id": "box_b1_1",
+              "code": "B1-01",
+              "name": "Placas ESP y Arduino",
+              "components": [
+                {
+                  "id": "cmp_8",
+                  "name": "ESP32 DevKit V1 (30 pines)",
+                  "qty": 12,
+                  "category": "MCU",
+                  "notes": "WiFi + Bluetooth"
+                },
+                {
+                  "id": "cmp_9",
+                  "name": "Arduino Uno R3",
+                  "qty": 8,
+                  "category": "MCU",
+                  "notes": "Con cable USB-B"
+                },
+                {
+                  "id": "cmp_10",
+                  "name": "Arduino Nano V3 (USB-C)",
+                  "qty": 15,
+                  "category": "MCU",
+                  "notes": "Pines soldados"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_b2",
+          "name": "Nivel 2 (Sensores)",
+          "boxes": [
+            {
+              "id": "box_b2_1",
+              "code": "B2-01",
+              "name": "Sensores Varios",
+              "components": [
+                {
+                  "id": "cmp_11",
+                  "name": "Sensor Ultrasónico HC-SR04",
+                  "qty": 14,
+                  "category": "Sensor",
+                  "notes": "5V distancia"
+                },
+                {
+                  "id": "cmp_12",
+                  "name": "Sensor Temp/Hum DHT22",
+                  "qty": 9,
+                  "category": "Sensor",
+                  "notes": "AM2302"
+                },
+                {
+                  "id": "cmp_13",
+                  "name": "Pantalla OLED 0.96\" I2C",
+                  "qty": 7,
+                  "category": "Display",
+                  "notes": "SSD1306"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item_gab_1",
+      "code": "GAB-1",
+      "name": "Gabinete Herramientas e Instrumentación",
+      "type": "gabinete",
+      "color": "emerald",
+      "x": 740,
+      "y": 60,
+      "w": 170,
+      "h": 110,
+      "rotation": 0,
+      "notes": "Instrumentos de medición y soldadura.",
+      "levels": [
+        {
+          "id": "lvl_g1",
+          "name": "Cajón 1 (Medición)",
+          "boxes": [
+            {
+              "id": "box_g1_1",
+              "code": "G1-01",
+              "name": "Equipos Portátiles",
+              "components": [
+                {
+                  "id": "cmp_14",
+                  "name": "Multímetro Digital UNI-T UT61E",
+                  "qty": 4,
+                  "category": "Instrumento",
+                  "notes": "Verificar fusible 400mA"
+                },
+                {
+                  "id": "cmp_15",
+                  "name": "Cautín Estación 60W",
+                  "qty": 5,
+                  "category": "Soldadura",
+                  "notes": "Con esponja y soporte"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_g2",
+          "name": "Cajón 2 (Prototipado)",
+          "boxes": [
+            {
+              "id": "box_g2_1",
+              "code": "G2-01",
+              "name": "Cables y Protoboards",
+              "components": [
+                {
+                  "id": "cmp_16",
+                  "name": "Protoboard 830 puntos",
+                  "qty": 18,
+                  "category": "Prototipado",
+                  "notes": "Revisar continuidad"
+                },
+                {
+                  "id": "cmp_17",
+                  "name": "Cables Jumper Dupont M-M / M-H",
+                  "qty": 30,
+                  "category": "Cableado",
+                  "notes": "Paquetes x40"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item_mesa_1",
+      "code": "MESA-1",
+      "name": "Mesa Central de Pruebas y Soldadura",
+      "type": "mesa",
+      "color": "amber",
+      "x": 240,
+      "y": 300,
+      "w": 440,
+      "h": 150,
+      "rotation": 0,
+      "notes": "Cuenta con 2 fuentes reguladas DC, osciloscopio de 100MHz y tapete antiestático.",
+      "levels": []
+    },
+    {
+      "id": "item_ref_1",
+      "code": "ACCESO",
+      "name": "Puerta Principal",
+      "type": "referencia",
+      "color": "slate",
+      "x": 420,
+      "y": 670,
+      "w": 160,
+      "h": 44,
+      "rotation": 0,
+      "notes": "Entrada al laboratorio de electrónica.",
+      "levels": []
+    }
+  ]
+}
