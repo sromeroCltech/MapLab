@@ -3,15 +3,15 @@
     {
       "id": "item_est_a",
       "code": "EST-A",
-      "name": "Estante Componentes Pasivos",
+      "name": "Estante Componentes SKL180",
       "type": "estante",
-      "color": "indigo",
+      "color": "slate",
       "x": 30,
       "y": 130,
       "w": 130,
       "h": 140,
       "rotation": 0,
-      "notes": "Pared norte — componentes discretos y pasivos.",
+      "notes": "Sensores actuadores controladores",
       "levels": [
         {
           "id": "lvl_a1",
@@ -100,15 +100,15 @@
     {
       "id": "item_est_b",
       "code": "EST-B",
-      "name": "Estante Microcontroladores y Sensores",
+      "name": "Estante Tornillos y comp. Banda",
       "type": "estante",
-      "color": "sky",
+      "color": "slate",
       "x": 30,
       "y": 30,
       "w": 380,
       "h": 90,
       "rotation": 0,
-      "notes": "Placas de desarrollo, sensores y módulos.",
+      "notes": "Estante Tornillos y comp. Banda",
       "levels": [
         {
           "id": "lvl_b1",
@@ -117,28 +117,48 @@
             {
               "id": "box_b1_1",
               "code": "B1-01",
-              "name": "Placas ESP y Arduino",
+              "name": "Nivel 1 caja 1",
               "components": [
                 {
                   "id": "cmp_8",
-                  "name": "ESP32 DevKit V1 (30 pines)",
-                  "qty": 12,
-                  "category": "MCU",
-                  "notes": "WiFi + Bluetooth"
-                },
+                  "name": "Retornos PLA STM",
+                  "qty": 6,
+                  "category": "STM",
+                  "notes": "Retornos"
+                }
+              ]
+            },
+            {
+              "id": "box_mxj6mo9y_uw5cb",
+              "code": "B1-02",
+              "name": "Pedazos Cadena STM",
+              "components": []
+            },
+            {
+              "id": "box_mxj6nmyk_7tw0o",
+              "code": "B1-03",
+              "name": "Cables Video HDMI, VGA",
+              "components": [
                 {
-                  "id": "cmp_9",
-                  "name": "Arduino Uno R3",
-                  "qty": 8,
-                  "category": "MCU",
-                  "notes": "Con cable USB-B"
-                },
+                  "id": "cmp_mxj6nyuc_gcbyz",
+                  "name": "Cables Video HDMI, VGA",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj6ojo2_0x9rk",
+              "code": "B1-04",
+              "name": "Rollos termicos",
+              "components": [
                 {
-                  "id": "cmp_10",
-                  "name": "Arduino Nano V3 (USB-C)",
-                  "qty": 15,
-                  "category": "MCU",
-                  "notes": "Pines soldados"
+                  "id": "cmp_mxj6oxmr_dbhlp",
+                  "name": "Rollos termicos",
+                  "qty": 1,
+                  "category": "Impresoras",
+                  "notes": ""
                 }
               ]
             }
@@ -146,35 +166,172 @@
         },
         {
           "id": "lvl_b2",
-          "name": "Nivel 2 (Sensores)",
+          "name": "Nivel 2",
           "boxes": [
             {
               "id": "box_b2_1",
               "code": "B2-01",
-              "name": "Sensores Varios",
+              "name": "PCBs",
               "components": [
                 {
                   "id": "cmp_11",
-                  "name": "Sensor Ultrasónico HC-SR04",
-                  "qty": 14,
-                  "category": "Sensor",
-                  "notes": "5V distancia"
+                  "name": "PCB Corriente - voltaje",
+                  "qty": 22,
+                  "category": "electronica",
+                  "notes": ""
                 },
                 {
                   "id": "cmp_12",
-                  "name": "Sensor Temp/Hum DHT22",
-                  "qty": 9,
-                  "category": "Sensor",
-                  "notes": "AM2302"
+                  "name": "PCB sensores",
+                  "qty": 35,
+                  "category": "SKL 180",
+                  "notes": ""
                 },
                 {
                   "id": "cmp_13",
-                  "name": "Pantalla OLED 0.96\" I2C",
-                  "qty": 7,
-                  "category": "Display",
-                  "notes": "SSD1306"
+                  "name": "PCB estacion arduino",
+                  "qty": 18,
+                  "category": "SITM",
+                  "notes": ""
                 }
               ]
+            },
+            {
+              "id": "box_mxj6uzej_xabv3",
+              "code": "B2-02",
+              "name": "Regletas plasticas",
+              "components": [
+                {
+                  "id": "cmp_mxj6vckh_l6fwo",
+                  "name": "Protoboard",
+                  "qty": 2,
+                  "category": "electronica",
+                  "notes": "pruebas"
+                },
+                {
+                  "id": "cmp_mxj6vp95_vec5q",
+                  "name": "Regletas plasticas",
+                  "qty": 2,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj6x48w_2t4ne",
+              "code": "B2-03",
+              "name": "Cables usb-a a usb-mini",
+              "components": [
+                {
+                  "id": "cmp_mxj6xils_k1b37",
+                  "name": "Cables usb-a a usb-mini",
+                  "qty": 10,
+                  "category": "cables",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj6yj3b_eb6av",
+              "code": "B2-04",
+              "name": "Componentes brazo Dobot magician",
+              "components": [
+                {
+                  "id": "cmp_mxj6yyxb_kpy1a",
+                  "name": "Componentes brazo Dobot magician",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxj6z55j_0qtht",
+          "name": "Nivel 3",
+          "boxes": [
+            {
+              "id": "box_mxj7656h_11uey",
+              "code": "B3-01",
+              "name": "Caja tornillos",
+              "components": [
+                {
+                  "id": "cmp_mxj76kg9_10gq6",
+                  "name": "Tornillos",
+                  "qty": 1,
+                  "category": "Tornillos",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj784yo_xigwh",
+              "code": "B3-02",
+              "name": "Nema 34",
+              "components": [
+                {
+                  "id": "cmp_mxj78ksh_uya57",
+                  "name": "Nema 34",
+                  "qty": 1,
+                  "category": "motores",
+                  "notes": "Motor banda"
+                }
+              ]
+            },
+            {
+              "id": "box_mxj79f2n_oyr18",
+              "code": "B3-03",
+              "name": "Cable _USB-a a USB mini",
+              "components": [
+                {
+                  "id": "cmp_mxj7a2ou_h7ppl",
+                  "name": "cable USB-a a USB mini",
+                  "qty": 10,
+                  "category": "cables",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj7akd3_9y6gr",
+              "code": "B3-04",
+              "name": "Riel DIN",
+              "components": [
+                {
+                  "id": "cmp_mxj7b69y_mwnvr",
+                  "name": "Riel DIN",
+                  "qty": 2,
+                  "category": "STM",
+                  "notes": "Riel para banda o tableros de control"
+                }
+              ]
+            },
+            {
+              "id": "box_mxj7bin3_6j64q",
+              "code": "B3-05",
+              "name": "Breakers",
+              "components": [
+                {
+                  "id": "cmp_mxj7bufy_hlxwv",
+                  "name": "Breakers",
+                  "qty": 1,
+                  "category": "STM",
+                  "notes": "Breakers"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxj7c0tq_f74wn",
+          "name": "Nivel 4",
+          "boxes": [
+            {
+              "id": "box_mxj7chjx_3wm2i",
+              "code": "B4-01",
+              "name": "Tornillos y tuercas",
+              "components": []
             }
           ]
         }
