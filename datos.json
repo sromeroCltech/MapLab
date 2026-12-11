@@ -20,49 +20,294 @@
             {
               "id": "box_a1_1",
               "code": "A1-01",
-              "name": "Resistencias 1/4W",
+              "name": "Acoples neumaticos",
               "components": [
                 {
-                  "id": "cmp_1",
-                  "name": "Resistencia 220 Ω 1/4W",
-                  "qty": 120,
-                  "category": "Pasivo",
-                  "notes": "Para LEDs 5V"
-                },
-                {
-                  "id": "cmp_2",
-                  "name": "Resistencia 1 kΩ 1/4W",
-                  "qty": 85,
-                  "category": "Pasivo",
-                  "notes": "Uso general"
-                },
-                {
                   "id": "cmp_3",
-                  "name": "Resistencia 10 kΩ 1/4W",
-                  "qty": 150,
-                  "category": "Pasivo",
-                  "notes": "Pull-up / Pull-down"
+                  "name": "Acoples neumaticos",
+                  "qty": 100,
+                  "category": "Gripper",
+                  "notes": "mangueras, acoples mangueras, acople gripper"
                 }
               ]
             },
             {
               "id": "box_a1_2",
               "code": "A1-02",
-              "name": "Capacitores",
+              "name": "GRIPPER",
               "components": [
                 {
                   "id": "cmp_4",
-                  "name": "Capacitor Cerámico 100nF (104)",
-                  "qty": 200,
-                  "category": "Pasivo",
-                  "notes": "Desacoplo"
+                  "name": "Gripper MHS4-16D",
+                  "qty": 7,
+                  "category": "Gripper",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj82au3_j0g4n",
+              "code": "A1-03",
+              "name": "Modulos",
+              "components": [
+                {
+                  "id": "cmp_mxj84k1c_wd6ny",
+                  "name": "Regulador voltaje MT3608",
+                  "qty": 6,
+                  "category": "electronico SKL180",
+                  "notes": "VOLTAJE"
                 },
                 {
-                  "id": "cmp_5",
-                  "name": "Capacitor Electrolítico 100uF 25V",
-                  "qty": 40,
-                  "category": "Pasivo",
-                  "notes": "Filtrado fuente"
+                  "id": "cmp_mxj867fy_62ivy",
+                  "name": "Puente h L298N",
+                  "qty": 8,
+                  "category": "SKL 180",
+                  "notes": "SKL180"
+                },
+                {
+                  "id": "cmp_mxj86xjx_em6f3",
+                  "name": "SD CARD Modulo",
+                  "qty": 1,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj88a6k_u6a36",
+                  "name": "Modulo sensor vibracion",
+                  "qty": 2,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj88yms_jj76z",
+                  "name": "Sensor de Gases",
+                  "qty": 1,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj89vpu_zho9b",
+                  "name": "Touch Sensor",
+                  "qty": 1,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj8adsy_urpgc",
+                  "name": "Modulo USB 4 port",
+                  "qty": 1,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj8biia_izdwi",
+                  "name": "sensor temperatura gy-906",
+                  "qty": 2,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj8cf2w_rv3lx",
+                  "name": "modulo ethernet",
+                  "qty": 3,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj8csrk_8ljqj",
+                  "name": "modulo usb Host Shiel",
+                  "qty": 1,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj8dc1c_4ufrw",
+                  "name": "modulo bluetooth",
+                  "qty": 2,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj8rrdh_9vl04",
+              "code": "A1-04",
+              "name": "Sensores",
+              "components": [
+                {
+                  "id": "cmp_mxj8thn5_y0our",
+                  "name": "Sensor TCRT",
+                  "qty": 30,
+                  "category": "sensores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj941bb_tyv0i",
+                  "name": "sensor herradura",
+                  "qty": 22,
+                  "category": "sensores",
+                  "notes": "sensores herradura skl180"
+                },
+                {
+                  "id": "cmp_mxj953n9_udkdq",
+                  "name": "sensor herradura omron",
+                  "qty": 4,
+                  "category": "sensores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj95o3h_ksp1z",
+                  "name": "sensor laser omron",
+                  "qty": 4,
+                  "category": "sensores",
+                  "notes": "sensores BULL"
+                },
+                {
+                  "id": "cmp_mxj96g3y_ik8ii",
+                  "name": "sensor herradura sutago",
+                  "qty": 3,
+                  "category": "sensores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj97th1_xpxud",
+                  "name": "sensor sutago digital 3",
+                  "qty": 1,
+                  "category": "sensores",
+                  "notes": "sensor linea"
+                },
+                {
+                  "id": "cmp_mxj989mt_3j0ie",
+                  "name": "sensor sutago digital 6",
+                  "qty": 2,
+                  "category": "sensores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj99e2l_qdlhm",
+                  "name": "sensor sutago analogo",
+                  "qty": 3,
+                  "category": "sensores",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj9bjd1_riz66",
+              "code": "A1-05",
+              "name": "Motorreductor eje largo",
+              "components": [
+                {
+                  "id": "cmp_mxj9c0h8_5njlj",
+                  "name": "Motorreductor eje largo",
+                  "qty": 10,
+                  "category": "motores",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj9e2po_u2n8w",
+              "code": "A1-06",
+              "name": "servos",
+              "components": [
+                {
+                  "id": "cmp_mxj9ehpo_onuz0",
+                  "name": "Servomotor DS3218",
+                  "qty": 3,
+                  "category": "motores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj9eyf8_orkum",
+                  "name": "Servomotor mg996r",
+                  "qty": 1,
+                  "category": "motores",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj9fkbw_2lel3",
+              "code": "A1-07",
+              "name": "Reles",
+              "components": [
+                {
+                  "id": "cmp_mxj9ia0k_ilm5g",
+                  "name": "modulo rele 1 canal",
+                  "qty": 10,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj9irqc_lj4ue",
+                  "name": "modulo rele 2 canales",
+                  "qty": 2,
+                  "category": "modulos",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj9jalw_dpdw5",
+                  "name": "modulo rele 4 canales",
+                  "qty": 11,
+                  "category": "modulos",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj9jqz8_05h6n",
+                  "name": "modulo rele 8 canales",
+                  "qty": 1,
+                  "category": "Modulos sin usar",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj9l6ys_wnblm",
+              "code": "A1-07",
+              "name": "cables conectores",
+              "components": [
+                {
+                  "id": "cmp_mxj9lq6b_7m3ix",
+                  "name": "conectores jumper impresora interna",
+                  "qty": 3,
+                  "category": "cables",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxj9ma6r_zuyca",
+              "code": "A1-08",
+              "name": "ESP32",
+              "components": [
+                {
+                  "id": "cmp_mxj9mtab_fykka",
+                  "name": "ESP32S3",
+                  "qty": 6,
+                  "category": "controlador",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxj9ning_35z4t",
+                  "name": "PCB conectores ESP32S3",
+                  "qty": 5,
+                  "category": "controlador",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjb8z15_ccucc",
+              "code": "A1-09",
+              "name": "Motores nema 17",
+              "components": [
+                {
+                  "id": "cmp_mxjb9m9s_bd4oz",
+                  "name": "Motores nema 17",
+                  "qty": 10,
+                  "category": "motores",
+                  "notes": "motores viejos"
                 }
               ]
             }
@@ -75,23 +320,118 @@
             {
               "id": "box_a2_1",
               "code": "A2-01",
-              "name": "LEDs y Diodos",
+              "name": "RS232",
               "components": [
                 {
                   "id": "cmp_6",
-                  "name": "LED 5mm Rojo / Verde / Azul",
-                  "qty": 90,
-                  "category": "Optoelectrónica",
+                  "name": "Modulo RS232",
+                  "qty": 2,
+                  "category": "modulos",
                   "notes": "Surtido"
                 },
                 {
                   "id": "cmp_7",
-                  "name": "Diodo 1N4007",
-                  "qty": 60,
-                  "category": "Semiconductor",
-                  "notes": "Rectificador 1A"
+                  "name": "Cable RS232",
+                  "qty": 2,
+                  "category": "cables",
+                  "notes": ""
                 }
               ]
+            },
+            {
+              "id": "box_mxjba75k_ixc9o",
+              "code": "A2-03",
+              "name": "Resistencias varias",
+              "components": [
+                {
+                  "id": "cmp_mxjbal55_eirji",
+                  "name": "Resistencias varias",
+                  "qty": 1,
+                  "category": "resistencias",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxjbay80_wm3oz",
+                  "name": "Condensadores Diodos",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjbehsq_exlh2",
+              "code": "A2-03",
+              "name": "Borneras terminales 2 y 3 pines",
+              "components": [
+                {
+                  "id": "cmp_mxjbf94a_j4gsj",
+                  "name": "Borneras terminales 2 pines",
+                  "qty": 10,
+                  "category": "PCBs",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxjbflpf_c86w7",
+                  "name": "Borneras terminales 3 pines",
+                  "qty": 10,
+                  "category": "PCBs",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxjbgc8i_michx",
+          "name": "Nivel 3",
+          "boxes": [
+            {
+              "id": "box_mxjbgwmi_56gxy",
+              "code": "A3-01",
+              "name": "Motobombas",
+              "components": [
+                {
+                  "id": "cmp_mxjbh876_3xbgi",
+                  "name": "Bomba aire",
+                  "qty": 8,
+                  "category": "Gripper",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxjbhtaa_uqslb",
+                  "name": "Electrovalvula 12v",
+                  "qty": 8,
+                  "category": "Gripper",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjbige3_s20q0",
+              "code": "A3-02",
+              "name": "Panel control pruebas",
+              "components": [
+                {
+                  "id": "cmp_mxjbisr7_die7e",
+                  "name": "Tablero control pruebas",
+                  "qty": 1,
+                  "category": "pruebas",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxjbj3qz_6bnt2",
+          "name": "Nivel 4",
+          "boxes": [
+            {
+              "id": "box_mxjbku2k_u61sw",
+              "code": "A4-01",
+              "name": "Impresoras T8",
+              "components": []
             }
           ]
         }
