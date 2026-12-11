@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabMap 2D — Inventario de Laboratorio de Electrónica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overscroll-behavior: none;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Cuadrícula técnica estilo plano */
+    .blueprint-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.35) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+    /* Pulso de localización en el mapa */
+    @keyframes mapPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.65), 0 0 0 4px rgba(79, 70, 229, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(79, 70, 229, 0), 0 0 0 6px rgba(79, 70, 229, 0.55);
+      }
+    }
+    .search-match-pulse {
+      animation: mapPulse 1.4s infinite;
+      border-color: #4f46e5 !important;
+      z-index: 30 !important;
+    }
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Evitar selección de texto al arrastrar */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden">
+
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 z-40 shadow-sm">
+    <!-- Logo y Título -->
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+        </svg>
+      </div>
+      <div class="leading-tight">
+        <h1 class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">LabMap 2D</h1>
+        <p class="text-[11px] text-slate-500 hidden sm:block">Inventario de Laboratorio de Electrónica</p>
+      </div>
+    </div>
+
+    <!-- Buscador Global -->
+    <div class="relative flex-1 min-w-[200px] max-w-md order-3 sm:order-2 w-full sm:w-auto">
+      <div class="relative flex items-center">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="globalSearchInput"
+          type="text"
+          placeholder="Buscar componente, caja o estante (ej. ESP32, resistencia)..."
+          class="w-full pl-9 pr-8 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="hidden absolute right-2.5 text-slate-400 hover:text-slate-600 p-0.5" title="Limpiar búsqueda">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <!-- Resultados desplegables -->
+      <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl max-h-80 overflow-y-auto z-50 divide-y divide-slate-100"></div>
+    </div>
+
+    <!-- Controles de Modo y Acciones -->
+    <div class="flex items-center gap-2 order-2 sm:order-3">
+      <!-- Selector de Modo -->
+      <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
+        <button id="btnModeView" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span>Consulta</span>
+        </button>
+        <button id="btnModeEdit" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>Editar Mapa</span>
+        </button>
+      </div>
+
+      <!-- Menú GitHub / Exportar / Importar / Restaurar (Desktop) -->
+      <div class="hidden md:flex items-center gap-1.5">
+        <button id="btnSaveGitHub" class="relative px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition flex items-center gap-1.5 shadow-sm" title="Guardar cambios en GitHub (datos.json)">
+          <span id="unsavedDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white" title="Cambios sin subir a GitHub"></span>
+          <svg id="ghSaveIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span id="ghSaveLabel">Guardar en GitHub</span>
+        </button>
+        <button id="btnSyncGitHub" class="p-1.5 text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition" title="Sincronizar / Cargar desde GitHub">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+        <button id="btnConfigGitHub" class="p-1.5 text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition" title="Configurar conexión con GitHub">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
+
+        <button id="btnExport" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition flex items-center gap-1" title="Exportar JSON local">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Exportar</span>
+        </button>
+        <button id="btnImport" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition flex items-center gap-1" title="Importar JSON local">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Importar</span>
+        </button>
+        <button id="btnResetDemo" class="px-2.5 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded-xl transition" title="Restaurar datos de ejemplo">
+          Restaurar
+        </button>
+      </div>
+
+      <!-- Botón menú móvil -->
+      <div class="relative md:hidden">
+        <button id="btnMobileMenu" class="relative p-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50" title="Opciones">
+          <span id="unsavedDotMob" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white"></span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+          </svg>
+        </button>
+        <div id="mobileMenuDropdown" class="hidden absolute right-0 mt-1.5 w-48 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50 divide-y divide-slate-100">
+          <div class="py-1">
+            <button id="btnSaveGitHubMob" class="w-full text-left px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">Guardar en GitHub</button>
+            <button id="btnSyncGitHubMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Sincronizar desde GitHub</button>
+            <button id="btnConfigGitHubMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Configurar GitHub</button>
+          </div>
+          <div class="py-1">
+            <button id="btnExportMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Exportar JSON</button>
+            <button id="btnImportMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Importar JSON</button>
+            <button id="btnResetDemoMob" class="w-full text-left px-3 py-2 text-xs text-rose-600 hover:bg-rose-50">Restaurar ejemplo</button>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="importFileInput" accept=".json" class="hidden" />
+    </div>
+  </header>
+
+  <!-- ================= ÁREA PRINCIPAL ================= -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- CONTENEDOR DEL MAPA 2D -->
+    <main class="flex-1 relative overflow-hidden bg-slate-200/70 flex flex-col">
+
+      <!-- Barra flotante de herramientas de Edición -->
+      <div id="editToolbar" class="hidden absolute top-3 left-3 right-3 sm:right-auto z-30 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl shadow-lg p-2 flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2">Agregar:</span>
+        <button onclick="addNewItem('estante')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span> Estante
+        </button>
+        <button onclick="addNewItem('gabinete')" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Gabinete
+        </button>
+        <button onclick="addNewItem('armario')" class="px-2.5 py-1.5 rounded-xl bg-violet-50 text-violet-700 hover:bg-violet-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span class="w-2.5 h-2.5 rounded-sm bg-violet-500"></span> Armario
+        </button>
+        <button onclick="addNewItem('mesa')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Mesa
+        </button>
+        <button onclick="addNewItem('referencia')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span class="w-2.5 h-2.5 rounded-sm bg-slate-500"></span> Puerta / Ref
+        </button>
+      </div>
+
+      <!-- Indicador de Modo actual -->
+      <div id="modeBadge" class="absolute bottom-3 left-3 z-30 bg-white/90 backdrop-blur border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-600 shadow-sm flex items-center gap-2 pointer-events-none max-w-[calc(100%-190px)]">
+        <span id="modeDot" class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+        <span id="modeText" class="truncate">Modo Consulta: Haz clic en un estante o gabinete para ver su contenido.</span>
+      </div>
+
+      <!-- Controles de Zoom y Centrar -->
+      <div class="absolute bottom-3 right-3 z-30 bg-white/95 backdrop-blur border border-slate-200 rounded-xl shadow-md p-1 flex items-center gap-1">
+        <button id="btnZoomOut" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600" title="Alejar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" /></svg>
+        </button>
+        <span id="zoomLabel" class="text-xs font-mono-tech font-semibold text-slate-600 w-11 text-center">100%</span>
+        <button id="btnZoomIn" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600" title="Acercar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+        </button>
+        <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+        <button id="btnCenterMap" class="px-2 py-1 hover:bg-slate-100 rounded-lg text-xs font-medium text-slate-600" title="Centrar vista">
+          Centrar
+        </button>
+      </div>
+
+      <!-- Viewport del Plano -->
+      <div id="mapViewport" class="flex-1 w-full h-full overflow-hidden cursor-grab active:cursor-grabbing relative no-select touch-none">
+        <!-- Lienzo del Plano (1100x740 base) -->
+        <div id="mapCanvas" class="blueprint-grid absolute origin-top-left border-2 border-slate-300 rounded-2xl shadow-xl" style="width: 1100px; height: 740px;">
+          <div class="absolute top-3 right-4 text-[11px] font-mono-tech text-slate-400 pointer-events-none select-none flex items-center gap-2">
+            <span>PLANO LABORATORIO ELECTRÓNICA</span>
+            <span class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-500">ESCALA 1:20</span>
+          </div>
+          <div id="mapItemsLayer" class="w-full h-full relative"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= PANEL LATERAL (INVENTARIO / PROPIEDADES) ================= -->
+    <aside id="sidePanel" class="hidden w-full sm:w-[420px] lg:w-[460px] bg-white border-l border-slate-200 shadow-2xl z-30 flex flex-col absolute sm:relative inset-0 sm:inset-auto h-full">
+      <!-- Cabecera del Panel -->
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="panelColorDot" class="w-3.5 h-3.5 rounded-full shrink-0 bg-indigo-500"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="panelItemCode" class="text-[11px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">EST-A</span>
+              <span id="panelItemType" class="text-[11px] text-slate-500 capitalize">Estante</span>
+            </div>
+            <h2 id="panelItemName" class="font-bold text-slate-900 text-sm sm:text-base truncate">Nombre del Estante</h2>
+          </div>
+        </div>
+        <button id="btnClosePanel" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition" title="Cerrar panel">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Contenido Dinámico del Panel -->
+      <div id="sidePanelBody" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    </aside>
+  </div>
+
+  <!-- ================= MODAL DE CONFIRMACIÓN / FORMULARIOS ================= -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="modalBox" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-slate-900 text-base">Título</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="modalContent" class="p-5"></div>
+    </div>
+  </div>
+
+  <!-- ================= NOTIFICACIÓN TOAST ================= -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none"></div>
+
+  <!-- ================= LÓGICA DE LA APLICACIÓN ================= -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTES, COLORES Y UTILIDADES BÁSICAS
+    // =========================================================================
+    const STORAGE_KEY = 'labmap_2d_inventory_v1';
+    const GITHUB_CONFIG_KEY = 'labmap_2d_github_config_v1';
+    const CANVAS_WIDTH = 1100;
+    const CANVAS_HEIGHT = 740;
+    const GRID_SNAP = 10;
+
+    const COLOR_STYLES = {
+      indigo:  { bg: 'bg-indigo-50',  border: 'border-indigo-400',  text: 'text-indigo-900',  badge: 'bg-indigo-600 text-white',  dot: 'bg-indigo-500'  },
+      emerald: { bg: 'bg-emerald-50', border: 'border-emerald-400', text: 'text-emerald-900', badge: 'bg-emerald-600 text-white', dot: 'bg-emerald-500' },
+      violet:  { bg: 'bg-violet-50',  border: 'border-violet-400',  text: 'text-violet-900',  badge: 'bg-violet-600 text-white',  dot: 'bg-violet-500'  },
+      amber:   { bg: 'bg-amber-50',   border: 'border-amber-400',   text: 'text-amber-900',   badge: 'bg-amber-500 text-white',   dot: 'bg-amber-500'   },
+      sky:     { bg: 'bg-sky-50',     border: 'border-sky-400',     text: 'text-sky-900',     badge: 'bg-sky-600 text-white',     dot: 'bg-sky-500'     },
+      rose:    { bg: 'bg-rose-50',    border: 'border-rose-400',    text: 'text-rose-900',    badge: 'bg-rose-600 text-white',    dot: 'bg-rose-500'    },
+      slate:   { bg: 'bg-slate-100',  border: 'border-slate-400',   text: 'text-slate-800',   badge: 'bg-slate-600 text-white',   dot: 'bg-slate-500'   }
+    };
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function snap(val) {
+      return Math.round(val / GRID_SNAP) * GRID_SNAP;
+    }
+
+    // =========================================================================
+    // 2. DATOS DE EJEMPLO (DEMO)
+    // =========================================================================
+    function createDemoData() {
+      return {
+        items: [
+          {
+            id: 'item_est_a',
+            code: 'EST-A',
+            name: 'Estante Componentes Pasivos',
+            type: 'estante',
+            color: 'indigo',
+            x: 60,
+            y: 60,
+            w: 260,
+            h: 90,
+            rotation: 0,
+            notes: 'Pared norte — componentes discretos y pasivos.',
+            levels: [
+              {
+                id: 'lvl_a1',
+                name: 'Nivel 1 (Superior)',
+                boxes: [
+                  {
+                    id: 'box_a1_1',
+                    code: 'A1-01',
+                    name: 'Resistencias 1/4W',
+                    components: [
+                      { id: 'cmp_1', name: 'Resistencia 220 Ω 1/4W', qty: 120, category: 'Pasivo', notes: 'Para LEDs 5V' },
+                      { id: 'cmp_2', name: 'Resistencia 1 kΩ 1/4W', qty: 85, category: 'Pasivo', notes: 'Uso general' },
+                      { id: 'cmp_3', name: 'Resistencia 10 kΩ 1/4W', qty: 150, category: 'Pasivo', notes: 'Pull-up / Pull-down' }
+                    ]
+                  },
+                  {
+                    id: 'box_a1_2',
+                    code: 'A1-02',
+                    name: 'Capacitores',
+                    components: [
+                      { id: 'cmp_4', name: 'Capacitor Cerámico 100nF (104)', qty: 200, category: 'Pasivo', notes: 'Desacoplo' },
+                      { id: 'cmp_5', name: 'Capacitor Electrolítico 100uF 25V', qty: 40, category: 'Pasivo', notes: 'Filtrado fuente' }
+                    ]
+                  }
+                ]
+              },
+              {
+                id: 'lvl_a2',
+                name: 'Nivel 2 (Medio)',
+                boxes: [
+                  {
+                    id: 'box_a2_1',
+                    code: 'A2-01',
+                    name: 'LEDs y Diodos',
+                    components: [
+                      { id: 'cmp_6', name: 'LED 5mm Rojo / Verde / Azul', qty: 90, category: 'Optoelectrónica', notes: 'Surtido' },
+                      { id: 'cmp_7', name: 'Diodo 1N4007', qty: 60, category: 'Semiconductor', notes: 'Rectificador 1A' }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'item_est_b',
+            code: 'EST-B',
+            name: 'Estante Microcontroladores y Sensores',
+            type: 'estante',
+            color: 'sky',
+            x: 380,
+            y: 60,
+            w: 280,
+            h: 90,
+            rotation: 0,
+            notes: 'Placas de desarrollo, sensores y módulos.',
+            levels: [
+              {
+                id: 'lvl_b1',
+                name: 'Nivel 1 (Placas)',
+                boxes: [
+                  {
+                    id: 'box_b1_1',
+                    code: 'B1-01',
+                    name: 'Placas ESP y Arduino',
+                    components: [
+                      { id: 'cmp_8', name: 'ESP32 DevKit V1 (30 pines)', qty: 12, category: 'MCU', notes: 'WiFi + Bluetooth' },
+                      { id: 'cmp_9', name: 'Arduino Uno R3', qty: 8, category: 'MCU', notes: 'Con cable USB-B' },
+                      { id: 'cmp_10', name: 'Arduino Nano V3 (USB-C)', qty: 15, category: 'MCU', notes: 'Pines soldados' }
+                    ]
+                  }
+                ]
+              },
+              {
+                id: 'lvl_b2',
+                name: 'Nivel 2 (Sensores)',
+                boxes: [
+                  {
+                    id: 'box_b2_1',
+                    code: 'B2-01',
+                    name: 'Sensores Varios',
+                    components: [
+                      { id: 'cmp_11', name: 'Sensor Ultrasónico HC-SR04', qty: 14, category: 'Sensor', notes: '5V distancia' },
+                      { id: 'cmp_12', name: 'Sensor Temp/Hum DHT22', qty: 9, category: 'Sensor', notes: 'AM2302' },
+                      { id: 'cmp_13', name: 'Pantalla OLED 0.96" I2C', qty: 7, category: 'Display', notes: 'SSD1306' }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'item_gab_1',
+            code: 'GAB-1',
+            name: 'Gabinete Herramientas e Instrumentación',
+            type: 'gabinete',
+            color: 'emerald',
+            x: 740,
+            y: 60,
+            w: 170,
+            h: 110,
+            rotation: 0,
+            notes: 'Instrumentos de medición y soldadura.',
+            levels: [
+              {
+                id: 'lvl_g1',
+                name: 'Cajón 1 (Medición)',
+                boxes: [
+                  {
+                    id: 'box_g1_1',
+                    code: 'G1-01',
+                    name: 'Equipos Portátiles',
+                    components: [
+                      { id: 'cmp_14', name: 'Multímetro Digital UNI-T UT61E', qty: 4, category: 'Instrumento', notes: 'Verificar fusible 400mA' },
+                      { id: 'cmp_15', name: 'Cautín Estación 60W', qty: 5, category: 'Soldadura', notes: 'Con esponja y soporte' }
+                    ]
+                  }
+                ]
+              },
+              {
+                id: 'lvl_g2',
+                name: 'Cajón 2 (Prototipado)',
+                boxes: [
+                  {
+                    id: 'box_g2_1',
+                    code: 'G2-01',
+                    name: 'Cables y Protoboards',
+                    components: [
+                      { id: 'cmp_16', name: 'Protoboard 830 puntos', qty: 18, category: 'Prototipado', notes: 'Revisar continuidad' },
+                      { id: 'cmp_17', name: 'Cables Jumper Dupont M-M / M-H', qty: 30, category: 'Cableado', notes: 'Paquetes x40' }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'item_mesa_1',
+            code: 'MESA-1',
+            name: 'Mesa Central de Pruebas y Soldadura',
+            type: 'mesa',
+            color: 'amber',
+            x: 240,
+            y: 300,
+            w: 440,
+            h: 150,
+            rotation: 0,
+            notes: 'Cuenta con 2 fuentes reguladas DC, osciloscopio de 100MHz y tapete antiestático.',
+            levels: []
+          },
+          {
+            id: 'item_ref_1',
+            code: 'ACCESO',
+            name: 'Puerta Principal',
+            type: 'referencia',
+            color: 'slate',
+            x: 420,
+            y: 670,
+            w: 160,
+            h: 44,
+            rotation: 0,
+            notes: 'Entrada al laboratorio de electrónica.',
+            levels: []
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL DE LA APLICACIÓN
+    // =========================================================================
+    let state = {
+      data: { items: [] },
+      mode: 'view', // 'view' | 'edit'
+      panelTab: 'inventory', // 'inventory' | 'properties'
+      selectedItemId: null,
+      selectedBoxId: null,
+      highlightedComponentId: null,
+      searchQuery: '',
+      matchingItemIds: new Set(),
+      hasUnsavedChanges: false,
+      panX: 40,
+      panY: 40,
+      zoom: 1
+    };
+
+    // Cargar desde ./datos.json (GitHub Pages), localStorage o datos de ejemplo
+    async function loadState() {
+      try {
+        const res = await fetch(`./datos.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed && Array.isArray(parsed.items)) {
+            state.data = parsed;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+            setUnsavedIndicator(false);
+            showToast('Inventario cargado desde datos.json');
+            return;
+          }
+        }
+      } catch (e) {
+        // Normal en local (file://) o si aún no existe datos.json
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.items)) {
+            state.data = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Error cargando localStorage:', e);
+      }
+
+      state.data = createDemoData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+    }
+
+    function saveState(markUnsaved = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        if (markUnsaved) setUnsavedIndicator(true);
+      } catch (e) {
+        console.error('Error guardando en localStorage:', e);
+        showToast('Error al guardar en el navegador', 'error');
+      }
+    }
+
+    function setUnsavedIndicator(unsaved) {
+      state.hasUnsavedChanges = unsaved;
+      const dot = document.getElementById('unsavedDot');
+      const dotMob = document.getElementById('unsavedDotMob');
+      if (dot) dot.classList.toggle('hidden', !unsaved);
+      if (dotMob) dotMob.classList.toggle('hidden', !unsaved);
+    }
+
+    // =========================================================================
+    // 4. UTILIDADES DE INVENTARIO
+    // =========================================================================
+    function isStorageItem(item) {
+      return item && (item.type === 'estante' || item.type === 'gabinete' || item.type === 'armario');
+    }
+
+    function getItemStats(item) {
+      if (!isStorageItem(item) || !Array.isArray(item.levels)) {
+        return { levels: 0, boxes: 0, components: 0 };
+      }
+      let boxes = 0;
+      let components = 0;
+      item.levels.forEach(lvl => {
+        const lvlBoxes = Array.isArray(lvl.boxes) ? lvl.boxes : [];
+        boxes += lvlBoxes.length;
+        lvlBoxes.forEach(b => {
+          components += Array.isArray(b.components) ? b.components.length : 0;
+        });
+      });
+      return { levels: item.levels.length, boxes, components };
+    }
+
+    function getSelectedItem() {
+      return state.data.items.find(i => i.id === state.selectedItemId) || null;
+    }
+
+    // =========================================================================
+    // 5. TRANSFORMACIÓN DEL MAPA (PAN & ZOOM)
+    // =========================================================================
+    function applyMapTransform() {
+      const canvas = document.getElementById('mapCanvas');
+      canvas.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+      document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+    }
+
+    function centerMap() {
+      const viewport = document.getElementById('mapViewport');
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const padding = 32;
+      const scaleX = (vw - padding * 2) / CANVAS_WIDTH;
+      const scaleY = (vh - padding * 2) / CANVAS_HEIGHT;
+      state.zoom = Math.max(0.4, Math.min(1.1, Math.min(scaleX, scaleY)));
+      state.panX = Math.round((vw - CANVAS_WIDTH * state.zoom) / 2);
+      state.panY = Math.round((vh - CANVAS_HEIGHT * state.zoom) / 2);
+      applyMapTransform();
+    }
+
+    function setZoom(newZoom) {
+      const viewport = document.getElementById('mapViewport');
+      const cx = viewport.clientWidth / 2;
+      const cy = viewport.clientHeight / 2;
+      const clamped = Math.max(0.35, Math.min(2.2, Number(newZoom.toFixed(2))));
+      const ratio = clamped / state.zoom;
+      state.panX = cx - (cx - state.panX) * ratio;
+      state.panY = cy - (cy - state.panY) * ratio;
+      state.zoom = clamped;
+      applyMapTransform();
+    }
+
+    // =========================================================================
+    // 6. RENDERIZADO DEL MAPA 2D E INTERACCIONES (ARRASTRE / REDIMENSIÓN)
+    // =========================================================================
+    function renderMap() {
+      const layer = document.getElementById('mapItemsLayer');
+      layer.innerHTML = '';
+
+      state.data.items.forEach(item => {
+        const style = COLOR_STYLES[item.color] || COLOR_STYLES.indigo;
+        const isSelected = state.selectedItemId === item.id;
+        const isMatch = state.matchingItemIds.has(item.id);
+        const stats = getItemStats(item);
+
+        const el = document.createElement('div');
+        el.dataset.id = item.id;
+        el.className = [
+          'absolute rounded-xl border-2 transition-shadow flex flex-col justify-between p-2 overflow-hidden',
+          style.bg,
+          style.border,
+          style.text,
+          state.mode === 'edit' ? 'cursor-move' : 'cursor-pointer hover:shadow-md',
+          isSelected ? 'ring-2 ring-indigo-600 ring-offset-2 shadow-lg z-20' : 'shadow-sm z-10',
+          isMatch ? 'search-match-pulse' : ''
+        ].join(' ');
+
+        el.style.left = `${item.x}px`;
+        el.style.top = `${item.y}px`;
+        el.style.width = `${item.w}px`;
+        el.style.height = `${item.h}px`;
+        if (item.rotation) {
+          el.style.transform = `rotate(${item.rotation}deg)`;
+        }
+
+        // Icono según tipo
+        let iconSvg = '';
+        if (item.type === 'estante') {
+          iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>`;
+        } else if (item.type === 'gabinete' || item.type === 'armario') {
+          iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>`;
+        } else if (item.type === 'mesa') {
+          iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m14-8v8"/></svg>`;
+        } else {
+          iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>`;
+        }
+
+        const footerHtml = isStorageItem(item) && item.h >= 64
+          ? `<div class="flex items-center gap-1.5 text-[10px] opacity-80 font-mono-tech mt-1 truncate">
+               <span>${stats.levels} niv</span>
+               <span>·</span>
+               <span>${stats.boxes} cajas</span>
+               <span>·</span>
+               <span>${stats.components} ítems</span>
+             </div>`
+          : '';
+
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-1 min-w-0">
+            <span class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded ${style.badge} truncate">${escapeHtml(item.code)}</span>
+            ${iconSvg}
+          </div>
+          <div class="mt-0.5 min-w-0">
+            <div class="font-semibold text-xs leading-tight truncate">${escapeHtml(item.name)}</div>
+            ${footerHtml}
+          </div>
+          ${state.mode === 'edit' ? `<div data-resize="true" class="absolute bottom-0.5 right-0.5 w-4 h-4 cursor-nwse-resize flex items-end justify-end p-0.5 text-slate-500 hover:text-indigo-600" title="Redimensionar">
+            <svg class="w-3 h-3" viewBox="0 0 12 12" fill="currentColor"><path d="M11 11H7v-1.5h2.5V7H11v4zm-5.5 0H3v-1.5h2.5V11zM11 5.5H9.5V3H11v2.5z"/></svg>
+          </div>` : ''}
+        `;
+
+        // Eventos Pointer para seleccionar, mover o redimensionar
+        el.addEventListener('pointerdown', (e) => handleItemPointerDown(e, item));
+        layer.appendChild(el);
+      });
+    }
+
+    function handleItemPointerDown(e, item) {
+      e.stopPropagation();
+      const isResizeHandle = e.target.closest('[data-resize="true"]');
+
+      if (state.mode === 'view') {
+        selectItem(item.id);
+        return;
+      }
+
+      // En modo edición: arrastrar o redimensionar
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = item.x;
+      const origY = item.y;
+      const origW = item.w;
+      const origH = item.h;
+      let moved = false;
+
+      const onPointerMove = (ev) => {
+        const dx = (ev.clientX - startX) / state.zoom;
+        const dy = (ev.clientY - startY) / state.zoom;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+
+        if (isResizeHandle) {
+          item.w = Math.max(70, Math.min(CANVAS_WIDTH - item.x, snap(origW + dx)));
+          item.h = Math.max(40, Math.min(CANVAS_HEIGHT - item.y, snap(origH + dy)));
+        } else {
+          item.x = Math.max(0, Math.min(CANVAS_WIDTH - item.w, snap(origX + dx)));
+          item.y = Math.max(0, Math.min(CANVAS_HEIGHT - item.h, snap(origY + dy)));
+        }
+        renderMap();
+        if (state.selectedItemId === item.id && state.panelTab === 'properties') {
+          updateDimensionInputs(item);
+        }
+      };
+
+      const onPointerUp = () => {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        if (moved) {
+          saveState();
+        }
+        selectItem(item.id, !moved && state.selectedItemId === item.id ? state.panelTab : 'properties');
+      };
+
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+    }
+
+    function updateDimensionInputs(item) {
+      const form = document.getElementById('itemPropsForm');
+      if (!form) return;
+      if (form.x) form.x.value = item.x;
+      if (form.y) form.y.value = item.y;
+      if (form.w) form.w.value = item.w;
+      if (form.h) form.h.value = item.h;
+    }
+
+    // Pan del fondo del mapa
+    (function setupViewportPanZoom() {
+      const viewport = document.getElementById('mapViewport');
+      let isPanning = false;
+      let startX = 0;
+      let startY = 0;
+      let origPanX = 0;
+      let origPanY = 0;
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-id]')) return;
+        isPanning = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origPanX = state.panX;
+        origPanY = state.panY;
+        viewport.setPointerCapture(e.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!isPanning) return;
+        state.panX = origPanX + (e.clientX - startX);
+        state.panY = origPanY + (e.clientY - startY);
+        applyMapTransform();
+      });
+
+      viewport.addEventListener('pointerup', () => {
+        isPanning = false;
+      });
+
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -0.1 : 0.1;
+        setZoom(state.zoom + delta);
+      }, { passive: false });
+    })();
+
+    // =========================================================================
+    // 7. GESTIÓN DE ELEMENTOS DEL MAPA (AGREGAR, EDITAR, ELIMINAR)
+    // =========================================================================
+    function addNewItem(type) {
+      const count = state.data.items.filter(i => i.type === type).length + 1;
+      const defaults = {
+        estante:    { code: `EST-${count}`,  name: `Nuevo Estante ${count}`,       w: 220, h: 90,  color: 'indigo',  levels: [{ id: uid('lvl'), name: 'Nivel 1', boxes: [] }] },
+        gabinete:   { code: `GAB-${count}`,  name: `Gabinete ${count}`,            w: 150, h: 90,  color: 'emerald', levels: [{ id: uid('lvl'), name: 'Cajón 1', boxes: [] }] },
+        armario:    { code: `ARM-${count}`,  name: `Armario ${count}`,             w: 160, h: 100, color: 'violet',  levels: [{ id: uid('lvl'), name: 'Repisa 1', boxes: [] }] },
+        mesa:       { code: `MESA-${count}`, name: `Mesa de Trabajo ${count}`,     w: 280, h: 120, color: 'amber',   levels: [] },
+        referencia: { code: `REF-${count}`,  name: `Punto de Referencia ${count}`, w: 150, h: 44,  color: 'slate',   levels: [] }
+      }[type];
+
+      if (!defaults) return;
+
+      const offset = (state.data.items.length % 6) * 20;
+      const newItem = {
+        id: uid('item'),
+        code: defaults.code,
+        name: defaults.name,
+        type,
+        color: defaults.color,
+        x: snap(100 + offset),
+        y: snap(120 + offset),
+        w: defaults.w,
+        h: defaults.h,
+        rotation: 0,
+        notes: '',
+        levels: defaults.levels
+      };
+
+      state.data.items.push(newItem);
+      saveState();
+      renderMap();
+      selectItem(newItem.id, 'properties');
+      showToast(`${defaults.name} agregado al plano`);
+    }
+
+    function deleteItem(itemId) {
+      const item = state.data.items.find(i => i.id === itemId);
+      if (!item) return;
+      openConfirmModal(
+        'Eliminar elemento del plano',
+        `¿Seguro que deseas eliminar <strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.code)}) y todo su inventario?`,
+        () => {
+          state.data.items = state.data.items.filter(i => i.id !== itemId);
+          state.selectedItemId = null;
+          state.selectedBoxId = null;
+          saveState();
+          closeSidePanel();
+          renderMap();
+          showToast('Elemento eliminado');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 8. PANEL LATERAL (INVENTARIO Y PROPIEDADES)
+    // =========================================================================
+    function selectItem(itemId, preferredTab = null) {
+      const item = state.data.items.find(i => i.id === itemId);
+      if (!item) return;
+      const changed = state.selectedItemId !== itemId;
+      state.selectedItemId = itemId;
+      if (changed) {
+        state.selectedBoxId = null;
+        state.highlightedComponentId = null;
+      }
+      if (preferredTab) {
+        state.panelTab = preferredTab;
+      } else {
+        state.panelTab = state.mode === 'edit' ? 'properties' : (isStorageItem(item) ? 'inventory' : 'properties');
+      }
+      document.getElementById('sidePanel').classList.remove('hidden');
+      renderMap();
+      renderSidePanel();
+    }
+
+    function closeSidePanel() {
+      state.selectedItemId = null;
+      state.selectedBoxId = null;
+      state.highlightedComponentId = null;
+      document.getElementById('sidePanel').classList.add('hidden');
+      renderMap();
+    }
+
+    function renderSidePanel() {
+      const item = getSelectedItem();
+      if (!item) return;
+
+      const style = COLOR_STYLES[item.color] || COLOR_STYLES.indigo;
+      document.getElementById('panelColorDot').className = `w-3.5 h-3.5 rounded-full shrink-0 ${style.dot}`;
+      document.getElementById('panelItemCode').textContent = item.code;
+      document.getElementById('panelItemType').textContent = item.type;
+      document.getElementById('panelItemName').textContent = item.name;
+
+      const body = document.getElementById('sidePanelBody');
+      const canStore = isStorageItem(item);
+
+      // Pestañas del panel
+      let tabsHtml = '';
+      if (canStore) {
+        tabsHtml = `
+          <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button onclick="switchPanelTab('inventory')" class="flex-1 py-1.5 text-xs font-semibold rounded-lg transition ${state.panelTab === 'inventory' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+              Inventario (Niveles y Cajas)
+            </button>
+            <button onclick="switchPanelTab('properties')" class="flex-1 py-1.5 text-xs font-semibold rounded-lg transition ${state.panelTab === 'properties' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+              Propiedades
+            </button>
+          </div>
+        `;
+      }
+
+      if (state.panelTab === 'inventory' && canStore) {
+        body.innerHTML = tabsHtml + renderInventoryView(item);
+      } else {
+        body.innerHTML = tabsHtml + renderPropertiesView(item);
+        bindPropertiesForm(item);
+      }
+    }
+
+    function switchPanelTab(tab) {
+      state.panelTab = tab;
+      renderSidePanel();
+    }
+
+    function renderInventoryView(item) {
+      const stats = getItemStats(item);
+      const levels = Array.isArray(item.levels) ? item.levels : [];
+
+      // Si hay una caja seleccionada, mostrar vista de detalle de esa caja
+      if (state.selectedBoxId) {
+        let foundLevel = null;
+        let foundBox = null;
+        for (const lvl of levels) {
+          const b = (lvl.boxes || []).find(x => x.id === state.selectedBoxId);
+          if (b) {
+            foundLevel = lvl;
+            foundBox = b;
+            break;
+          }
+        }
+        if (foundBox) {
+          return renderBoxDetailView(item, foundLevel, foundBox);
+        } else {
+          state.selectedBoxId = null;
+        }
+      }
+
+      const levelsHtml = levels.length === 0
+        ? `<div class="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+             <p class="text-xs text-slate-500 mb-2">Este mueble aún no tiene niveles o cajones.</p>
+             <button onclick="openAddLevelModal('${item.id}')" class="px-3 py-1.5 text-xs font-semibold bg-indigo-600 text-white rounded-xl hover:bg-indigo-700">+ Agregar Nivel</button>
+           </div>`
+        : levels.map(lvl => {
+            const boxes = Array.isArray(lvl.boxes) ? lvl.boxes : [];
+            const boxesHtml = boxes.length === 0
+              ? `<p class="text-[11px] text-slate-400 italic py-2">Sin cajas en este nivel.</p>`
+              : `<div class="grid grid-cols-1 gap-2 mt-2">
+                  ${boxes.map(box => {
+                    const compCount = (box.components || []).length;
+                    const preview = (box.components || []).slice(0, 3).map(c => escapeHtml(c.name)).join(', ');
+                    return `
+                      <div onclick="openBox('${box.id}')" class="group p-2.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 hover:shadow-sm cursor-pointer transition flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">${escapeHtml(box.code)}</span>
+                            <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(box.name)}</span>
+                          </div>
+                          <p class="text-[11px] text-slate-500 truncate mt-0.5">${preview || 'Caja vacía'}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <span class="text-[10px] font-mono-tech bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-lg">${compCount}</span>
+                          <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>`;
+
+            return `
+              <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide truncate">${escapeHtml(lvl.name)}</h3>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="openAddBoxModal('${item.id}', '${lvl.id}')" class="px-2 py-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition">+ Caja</button>
+                    <button onclick="openEditLevelModal('${item.id}', '${lvl.id}')" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Renombrar nivel">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    </button>
+                    <button onclick="deleteLevel('${item.id}', '${lvl.id}')" class="p-1 text-slate-400 hover:text-rose-600 rounded-lg" title="Eliminar nivel">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                  </div>
+                </div>
+                ${boxesHtml}
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="space-y-3">
+          ${item.notes ? `<p class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-2.5">${escapeHtml(item.notes)}</p>` : ''}
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-mono-tech text-slate-500">${stats.levels} niveles · ${stats.boxes} cajas · ${stats.components} componentes</div>
+            <button onclick="openAddLevelModal('${item.id}')" class="px-2.5 py-1.5 text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 rounded-xl shadow-sm transition">+ Nivel</button>
+          </div>
+          <div class="space-y-3">${levelsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderBoxDetailView(item, level, box) {
+      const comps = Array.isArray(box.components) ? box.components : [];
+      const compsHtml = comps.length === 0
+        ? `<div class="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+             <p class="text-xs text-slate-500 mb-2">Esta caja está vacía.</p>
+             <button onclick="openComponentModal('${item.id}', '${level.id}', '${box.id}')" class="px-3 py-1.5 text-xs font-semibold bg-indigo-600 text-white rounded-xl hover:bg-indigo-700">+ Agregar Componente</button>
+           </div>`
+        : comps.map(c => {
+            const isHighlighted = state.highlightedComponentId === c.id;
+            return `
+              <div class="p-3 rounded-xl border transition ${isHighlighted ? 'border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-200' : 'border-slate-200 bg-white'}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-xs text-slate-900">${escapeHtml(c.name)}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      ${c.category ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${escapeHtml(c.category)}</span>` : ''}
+                      ${c.notes ? `<span class="text-[11px] text-slate-500">${escapeHtml(c.notes)}</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="adjustQty('${item.id}','${level.id}','${box.id}','${c.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
+                    <span class="min-w-[28px] text-center font-mono-tech text-xs font-bold text-slate-800">${c.qty ?? 0}</span>
+                    <button onclick="adjustQty('${item.id}','${level.id}','${box.id}','${c.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-2 mt-2 pt-2 border-t border-slate-100">
+                  <button onclick="openComponentModal('${item.id}', '${level.id}', '${box.id}', '${c.id}')" class="text-[11px] font-medium text-indigo-600 hover:underline">Editar</button>
+                  <button onclick="deleteComponent('${item.id}', '${level.id}', '${box.id}', '${c.id}')" class="text-[11px] font-medium text-rose-600 hover:underline">Eliminar</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="space-y-3">
+          <button onclick="closeBox()" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Volver a ${escapeHtml(item.code)} · ${escapeHtml(level.name)}
+          </button>
+
+          <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-indigo-600 text-white">${escapeHtml(box.code)}</span>
+              <h3 class="font-bold text-sm text-indigo-950 truncate mt-1">${escapeHtml(box.name)}</h3>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="openEditBoxModal('${item.id}', '${level.id}', '${box.id}')" class="p-1.5 rounded-lg bg-white text-slate-600 hover:text-indigo-600 border border-slate-200" title="Editar caja">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </button>
+              <button onclick="deleteBox('${item.id}', '${level.id}', '${box.id}')" class="p-1.5 rounded-lg bg-white text-slate-600 hover:text-rose-600 border border-slate-200" title="Eliminar caja">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-600">Componentes (${comps.length})</span>
+            <button onclick="openComponentModal('${item.id}', '${level.id}', '${box.id}')" class="px-2.5 py-1.5 text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 rounded-xl shadow-sm transition">+ Componente</button>
+          </div>
+
+          <div class="space-y-2">${compsHtml}</div>
+        </div>
+      `;
+    }
+
+    function openBox(boxId) {
+      state.selectedBoxId = boxId;
+      state.highlightedComponentId = null;
+      renderSidePanel();
+    }
+
+    function closeBox() {
+      state.selectedBoxId = null;
+      state.highlightedComponentId = null;
+      renderSidePanel();
+    }
+
+    function renderPropertiesView(item) {
+      const colorOptions = Object.keys(COLOR_STYLES).map(c => `
+        <button type="button" onclick="setItemColor('${item.id}', '${c}')" class="w-7 h-7 rounded-full ${COLOR_STYLES[c].dot} flex items-center justify-center ring-offset-2 transition ${item.color === c ? 'ring-2 ring-slate-900 scale-110' : 'opacity-75 hover:opacity-100'}" title="${c}">
+          ${item.color === c ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+        </button>
+      `).join('');
+
+      return `
+        <form id="itemPropsForm" class="space-y-3.5">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Código</label>
+              <input name="code" value="${escapeHtml(item.code)}" required class="w-full px-2.5 py-1.5 text-xs font-mono-tech border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nombre</label>
+              <input name="name" value="${escapeHtml(item.name)}" required class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1.5">Color en el plano</label>
+            <div class="flex items-center gap-2 flex-wrap">${colorOptions}</div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">X (px)</label>
+              <input name="x" type="number" step="10" value="${item.x}" class="w-full px-2 py-1.5 text-xs font-mono-tech border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Y (px)</label>
+              <input name="y" type="number" step="10" value="${item.y}" class="w-full px-2 py-1.5 text-xs font-mono-tech border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Ancho</label>
+              <input name="w" type="number" step="10" min="70" value="${item.w}" class="w-full px-2 py-1.5 text-xs font-mono-tech border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Alto</label>
+              <input name="h" type="number" step="10" min="40" value="${item.h}" class="w-full px-2 py-1.5 text-xs font-mono-tech border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Notas / Descripción</label>
+            <textarea name="notes" rows="2" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">${escapeHtml(item.notes || '')}</textarea>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="rotateItem('${item.id}')" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9"/></svg>
+              Rotar 90°
+            </button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm transition">
+              Aplicar cambios
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 flex justify-end">
+            <button type="button" onclick="deleteItem('${item.id}')" class="px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition">
+              Eliminar elemento del plano
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function bindPropertiesForm(item) {
+      const form = document.getElementById('itemPropsForm');
+      if (!form) return;
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        item.code = fd.get('code').trim() || item.code;
+        item.name = fd.get('name').trim() || item.name;
+        item.x = Math.max(0, Math.min(CANVAS_WIDTH - 40, Number(fd.get('x')) || 0));
+        item.y = Math.max(0, Math.min(CANVAS_HEIGHT - 40, Number(fd.get('y')) || 0));
+        item.w = Math.max(70, Math.min(CANVAS_WIDTH, Number(fd.get('w')) || item.w));
+        item.h = Math.max(40, Math.min(CANVAS_HEIGHT, Number(fd.get('h')) || item.h));
+        item.notes = fd.get('notes').trim();
+        saveState();
+        renderMap();
+        renderSidePanel();
+        showToast('Propiedades actualizadas');
+      };
+    }
+
+    function setItemColor(itemId, color) {
+      const item = state.data.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.color = color;
+      saveState();
+      renderMap();
+      renderSidePanel();
+    }
+
+    function rotateItem(itemId) {
+      const item = state.data.items.find(i => i.id === itemId);
+      if (!item) return;
+      // Intercambiar ancho y alto para una rotación limpia en plano 2D
+      const oldW = item.w;
+      item.w = Math.max(70, item.h);
+      item.h = Math.max(40, oldW);
+      saveState();
+      renderMap();
+      renderSidePanel();
+    }
+
+    // =========================================================================
+    // 9. CRUD DE NIVELES, CAJAS Y COMPONENTES
+    // =========================================================================
+    function findLevel(itemId, levelId) {
+      const item = state.data.items.find(i => i.id === itemId);
+      if (!item || !Array.isArray(item.levels)) return null;
+      return item.levels.find(l => l.id === levelId) || null;
+    }
+
+    function findBox(itemId, levelId, boxId) {
+      const lvl = findLevel(itemId, levelId);
+      if (!lvl || !Array.isArray(lvl.boxes)) return null;
+      return lvl.boxes.find(b => b.id === boxId) || null;
+    }
+
+    function openAddLevelModal(itemId) {
+      const item = state.data.items.find(i => i.id === itemId);
+      if (!item) return;
+      const nextNum = (item.levels?.length || 0) + 1;
+      openModal('Nuevo Nivel / Cajón', `
+        <form id="lvlForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Nombre del nivel</label>
+            <input name="name" required value="Nivel ${nextNum}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">Agregar</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('lvlForm').onsubmit = (e) => {
+        e.preventDefault();
+        const name = new FormData(e.target).get('name').trim();
+        if (!name) return;
+        if (!Array.isArray(item.levels)) item.levels = [];
+        item.levels.push({ id: uid('lvl'), name, boxes: [] });
+        saveState();
+        closeModal();
+        renderMap();
+        renderSidePanel();
+        showToast('Nivel agregado');
+      };
+    }
+
+    function openEditLevelModal(itemId, levelId) {
+      const lvl = findLevel(itemId, levelId);
+      if (!lvl) return;
+      openModal('Renombrar Nivel', `
+        <form id="lvlEditForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Nombre del nivel</label>
+            <input name="name" required value="${escapeHtml(lvl.name)}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">Guardar</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('lvlEditForm').onsubmit = (e) => {
+        e.preventDefault();
+        const name = new FormData(e.target).get('name').trim();
+        if (!name) return;
+        lvl.name = name;
+        saveState();
+        closeModal();
+        renderSidePanel();
+        showToast('Nivel actualizado');
+      };
+    }
+
+    function deleteLevel(itemId, levelId) {
+      const item = state.data.items.find(i => i.id === itemId);
+      const lvl = findLevel(itemId, levelId);
+      if (!item || !lvl) return;
+      openConfirmModal(
+        'Eliminar nivel',
+        `¿Seguro que deseas eliminar <strong>${escapeHtml(lvl.name)}</strong> y todas sus cajas?`,
+        () => {
+          item.levels = item.levels.filter(l => l.id !== levelId);
+          saveState();
+          renderMap();
+          renderSidePanel();
+          showToast('Nivel eliminado');
+        }
+      );
+    }
+
+    function openAddBoxModal(itemId, levelId) {
+      const lvl = findLevel(itemId, levelId);
+      if (!lvl) return;
+      const nextNum = (lvl.boxes?.length || 0) + 1;
+      openModal('Nueva Caja / Contenedor', `
+        <form id="boxForm" class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Código</label>
+              <input name="code" required value="CAJA-${nextNum}" class="w-full px-2.5 py-2 text-xs font-mono-tech border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nombre de la caja</label>
+              <input name="name" required placeholder="Ej. Transistores MOSFET" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">Crear Caja</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('boxForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (!Array.isArray(lvl.boxes)) lvl.boxes = [];
+        lvl.boxes.push({
+          id: uid('box'),
+          code: fd.get('code').trim(),
+          name: fd.get('name').trim(),
+          components: []
+        });
+        saveState();
+        closeModal();
+        renderMap();
+        renderSidePanel();
+        showToast('Caja creada');
+      };
+    }
+
+    function openEditBoxModal(itemId, levelId, boxId) {
+      const box = findBox(itemId, levelId, boxId);
+      if (!box) return;
+      openModal('Editar Caja', `
+        <form id="boxEditForm" class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Código</label>
+              <input name="code" required value="${escapeHtml(box.code)}" class="w-full px-2.5 py-2 text-xs font-mono-tech border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nombre</label>
+              <input name="name" required value="${escapeHtml(box.name)}" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">Guardar</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('boxEditForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        box.code = fd.get('code').trim();
+        box.name = fd.get('name').trim();
+        saveState();
+        closeModal();
+        renderSidePanel();
+        showToast('Caja actualizada');
+      };
+    }
+
+    function deleteBox(itemId, levelId, boxId) {
+      const lvl = findLevel(itemId, levelId);
+      const box = findBox(itemId, levelId, boxId);
+      if (!lvl || !box) return;
+      openConfirmModal(
+        'Eliminar caja',
+        `¿Seguro que deseas eliminar la caja <strong>${escapeHtml(box.name)}</strong> (${escapeHtml(box.code)}) y todos sus componentes?`,
+        () => {
+          lvl.boxes = lvl.boxes.filter(b => b.id !== boxId);
+          state.selectedBoxId = null;
+          saveState();
+          renderMap();
+          renderSidePanel();
+          showToast('Caja eliminada');
+        }
+      );
+    }
+
+    function openComponentModal(itemId, levelId, boxId, compId = null) {
+      const box = findBox(itemId, levelId, boxId);
+      if (!box) return;
+      const existing = compId ? (box.components || []).find(c => c.id === compId) : null;
+
+      openModal(existing ? 'Editar Componente' : 'Nuevo Componente', `
+        <form id="compForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Nombre del componente</label>
+            <input name="name" required placeholder="Ej. ESP32 DevKit, Resistencia 10k..." value="${escapeHtml(existing?.name || '')}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Cantidad</label>
+              <input name="qty" type="number" min="0" required value="${existing ? (existing.qty ?? 0) : 1}" class="w-full px-3 py-2 text-xs font-mono-tech border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Categoría</label>
+              <input name="category" placeholder="MCU, Sensor, Pasivo..." value="${escapeHtml(existing?.category || '')}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Notas</label>
+            <input name="notes" placeholder="Voltaje, encapsulado, estado..." value="${escapeHtml(existing?.notes || '')}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">${existing ? 'Guardar' : 'Agregar'}</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('compForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const payload = {
+          name: fd.get('name').trim(),
+          qty: Math.max(0, Number(fd.get('qty')) || 0),
+          category: fd.get('category').trim(),
+          notes: fd.get('notes').trim()
+        };
+        if (!Array.isArray(box.components)) box.components = [];
+        if (existing) {
+          Object.assign(existing, payload);
+        } else {
+          box.components.push({ id: uid('cmp'), ...payload });
+        }
+        saveState();
+        closeModal();
+        renderMap();
+        renderSidePanel();
+        showToast(existing ? 'Componente actualizado' : 'Componente agregado');
+      };
+    }
+
+    function adjustQty(itemId, levelId, boxId, compId, delta) {
+      const box = findBox(itemId, levelId, boxId);
+      if (!box) return;
+      const comp = (box.components || []).find(c => c.id === compId);
+      if (!comp) return;
+      comp.qty = Math.max(0, (Number(comp.qty) || 0) + delta);
+      saveState();
+      renderSidePanel();
+    }
+
+    function deleteComponent(itemId, levelId, boxId, compId) {
+      const box = findBox(itemId, levelId, boxId);
+      if (!box) return;
+      box.components = (box.components || []).filter(c => c.id !== compId);
+      saveState();
+      renderMap();
+      renderSidePanel();
+      showToast('Componente eliminado');
+    }
+
+    // =========================================================================
+    // 10. BUSCADOR GLOBAL CON LOCALIZACIÓN VISUAL EN EL MAPA
+    // =========================================================================
+    function runGlobalSearch(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      state.searchQuery = q;
+      state.matchingItemIds.clear();
+
+      const dropdown = document.getElementById('searchDropdown');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', !q);
+
+      if (!q) {
+        dropdown.classList.add('hidden');
+        dropdown.innerHTML = '';
+        renderMap();
+        return;
+      }
+
+      const results = [];
+      state.data.items.forEach(item => {
+        if (item.name.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)) {
+          state.matchingItemIds.add(item.id);
+          results.push({
+            kind: 'Estante / Mueble',
+            title: `${item.code} — ${item.name}`,
+            path: item.type,
+            itemId: item.id,
+            boxId: null,
+            compId: null
+          });
+        }
+        (item.levels || []).forEach(lvl => {
+          (lvl.boxes || []).forEach(box => {
+            if (box.name.toLowerCase().includes(q) || box.code.toLowerCase().includes(q)) {
+              state.matchingItemIds.add(item.id);
+              results.push({
+                kind: 'Caja',
+                title: `${box.code} — ${box.name}`,
+                path: `${item.code} › ${lvl.name}`,
+                itemId: item.id,
+                boxId: box.id,
+                compId: null
+              });
+            }
+            (box.components || []).forEach(comp => {
+              const hay = `${comp.name} ${comp.category || ''} ${comp.notes || ''}`.toLowerCase();
+              if (hay.includes(q)) {
+                state.matchingItemIds.add(item.id);
+                results.push({
+                  kind: `Cant: ${comp.qty ?? 0}`,
+                  title: comp.name,
+                  path: `${item.code} › ${lvl.name} › ${box.code} (${box.name})`,
+                  itemId: item.id,
+                  boxId: box.id,
+                  compId: comp.id
+                });
+              }
+            });
+          });
+        });
+      });
+
+      renderMap();
+
+      if (results.length === 0) {
+        dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">No se encontraron resultados para "${escapeHtml(rawQuery)}".</div>`;
+      } else {
+        dropdown.innerHTML = results.slice(0, 20).map((r, idx) => `
+          <button data-result-idx="${idx}" class="w-full text-left px-3 py-2.5 hover:bg-indigo-50 transition flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(r.title)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(r.path)}</div>
+            </div>
+            <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">${escapeHtml(r.kind)}</span>
+          </button>
+        `).join('');
+
+        dropdown.querySelectorAll('[data-result-idx]').forEach(btn => {
+          btn.onclick = () => {
+            const r = results[Number(btn.dataset.resultIdx)];
+            state.selectedItemId = r.itemId;
+            state.selectedBoxId = r.boxId;
+            state.highlightedComponentId = r.compId;
+            state.panelTab = 'inventory';
+            document.getElementById('sidePanel').classList.remove('hidden');
+            dropdown.classList.add('hidden');
+            renderMap();
+            renderSidePanel();
+          };
+        });
+      }
+      dropdown.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 11. CAMBIO DE MODO (CONSULTA / EDICIÓN)
+    // =========================================================================
+    function setMode(mode) {
+      state.mode = mode;
+      const isEdit = mode === 'edit';
+
+      const btnView = document.getElementById('btnModeView');
+      const btnEdit = document.getElementById('btnModeEdit');
+      btnView.className = `px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${!isEdit ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
+      btnEdit.className = `px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${isEdit ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
+
+      document.getElementById('editToolbar').classList.toggle('hidden', !isEdit);
+      document.getElementById('modeDot').className = `w-2 h-2 rounded-full shrink-0 ${isEdit ? 'bg-amber-500' : 'bg-indigo-500'}`;
+      document.getElementById('modeText').textContent = isEdit
+        ? 'Modo Edición: Arrastra muebles, redimensiona desde la esquina o agrega nuevos.'
+        : 'Modo Consulta: Haz clic en un estante o gabinete para ver su contenido.';
+
+      renderMap();
+      if (state.selectedItemId) {
+        state.panelTab = isEdit ? 'properties' : (isStorageItem(getSelectedItem()) ? 'inventory' : 'properties');
+        renderSidePanel();
+      }
+    }
+
+    // =========================================================================
+    // 12. INTEGRACIÓN DIRECTA CON GITHUB API (GUARDAR Y SINCRONIZAR)
+    // =========================================================================
+    function getGitHubConfig() {
+      try {
+        const raw = localStorage.getItem(GITHUB_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveGitHubConfig(cfg) {
+      localStorage.setItem(GITHUB_CONFIG_KEY, JSON.stringify(cfg));
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach(b => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const binary = atob(b64.replace(/\n/g, ''));
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function openGitHubConfigModal() {
+      const cfg = getGitHubConfig() || { owner: '', repo: '', branch: 'main', path: 'datos.json', token: '' };
+      openModal('Configurar GitHub', `
+        <form id="ghConfigForm" class="space-y-3.5">
+          <p class="text-[11px] text-slate-500 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            Tu token se guarda <strong>únicamente en este navegador</strong> (<code>localStorage</code>) y nunca se incluye en el archivo JSON del repositorio.
+            Crea un <em>Fine-grained Personal Access Token</em> en GitHub con permiso <strong>Contents: Read and write</strong>.
+          </p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Usuario / Org</label>
+              <input name="owner" required placeholder="tu-usuario" value="${escapeHtml(cfg.owner)}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Repositorio</label>
+              <input name="repo" required placeholder="mi-laboratorio" value="${escapeHtml(cfg.repo)}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Rama (Branch)</label>
+              <input name="branch" required value="${escapeHtml(cfg.branch || 'main')}" class="w-full px-3 py-2 text-xs font-mono-tech border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Ruta del archivo</label>
+              <input name="path" required value="${escapeHtml(cfg.path || 'datos.json')}" class="w-full px-3 py-2 text-xs font-mono-tech border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Personal Access Token (PAT)</label>
+            <div class="relative">
+              <input id="ghTokenInput" name="token" type="password" required placeholder="github_pat_..." value="${escapeHtml(cfg.token)}" class="w-full pl-3 pr-16 py-2 text-xs font-mono-tech border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <button type="button" id="toggleTokenBtn" class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-medium text-indigo-600 hover:text-indigo-800 px-1.5 py-0.5">Mostrar</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <button type="button" id="btnClearGhConfig" class="text-xs text-rose-600 hover:underline">Borrar credenciales</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeModal()" class="px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+              <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-sm">Guardar Config</button>
+            </div>
+          </div>
+        </form>
+      `);
+
+      const tokenInput = document.getElementById('ghTokenInput');
+      const toggleBtn = document.getElementById('toggleTokenBtn');
+      toggleBtn.onclick = () => {
+        const isPass = tokenInput.type === 'password';
+        tokenInput.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? 'Ocultar' : 'Mostrar';
+      };
+
+      document.getElementById('btnClearGhConfig').onclick = () => {
+        localStorage.removeItem(GITHUB_CONFIG_KEY);
+        closeModal();
+        showToast('Credenciales de GitHub eliminadas de este navegador');
+      };
+
+      document.getElementById('ghConfigForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        saveGitHubConfig({
+          owner: fd.get('owner').trim(),
+          repo: fd.get('repo').trim(),
+          branch: fd.get('branch').trim() || 'main',
+          path: fd.get('path').trim().replace(/^\/+/, '') || 'datos.json',
+          token: fd.get('token').trim()
+        });
+        closeModal();
+        showToast('Configuración de GitHub guardada');
+      };
+    }
+
+    async function saveToGitHub() {
+      const cfg = getGitHubConfig();
+      if (!cfg || !cfg.owner || !cfg.repo || !cfg.token) {
+        openGitHubConfigModal();
+        showToast('Configura tu repositorio y token de GitHub primero');
+        return;
+      }
+
+      const btn = document.getElementById('btnSaveGitHub');
+      const label = document.getElementById('ghSaveLabel');
+      const origLabel = label.textContent;
+      btn.disabled = true;
+      btn.classList.add('opacity-75', 'cursor-wait');
+      label.textContent = 'Guardando...';
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}`;
+      const headers = {
+        'Authorization': `Bearer ${cfg.token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          sha = fileData.sha;
+        } else if (getRes.status === 401) {
+          throw new Error('Token inválido o expirado (401). Verifica tu PAT.');
+        } else if (getRes.status === 403) {
+          throw new Error('Permisos insuficientes (403). Asegúrate de dar permiso Contents: Read and write.');
+        } else if (getRes.status !== 404) {
+          throw new Error(`Error al consultar GitHub (${getRes.status}).`);
+        }
+
+        const jsonString = JSON.stringify(state.data, null, 2);
+        const nowStr = new Date().toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
+        const payload = {
+          message: `Actualizar inventario LabMap 2D (${nowStr})`,
+          content: utf8ToBase64(jsonString),
+          branch: cfg.branch
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(payload)
+        });
+
+        const result = await putRes.json();
+        if (!putRes.ok) {
+          if (putRes.status === 409) {
+            throw new Error('Conflicto de versión (409). Sincroniza primero e intenta de nuevo.');
+          }
+          throw new Error(result.message || `Error al guardar (${putRes.status})`);
+        }
+
+        setUnsavedIndicator(false);
+        const commitUrl = result.commit?.html_url;
+        showToast(
+          commitUrl
+            ? `Guardado en GitHub · <a href="${commitUrl}" target="_blank" rel="noopener" class="underline text-amber-300 ml-1">Ver commit</a>`
+            : 'Guardado en GitHub correctamente',
+          'success',
+          true
+        );
+      } catch (err) {
+        console.error('Error GitHub PUT:', err);
+        showToast(err.message || 'Error al guardar en GitHub', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-75', 'cursor-wait');
+        label.textContent = origLabel;
+      }
+    }
+
+    async function syncFromGitHub() {
+      const cfg = getGitHubConfig();
+      try {
+        let parsed = null;
+        if (cfg && cfg.owner && cfg.repo && cfg.token) {
+          const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+          const res = await fetch(apiUrl, {
+            headers: {
+              'Authorization': `Bearer ${cfg.token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          if (!res.ok) throw new Error(`No se pudo cargar desde GitHub (${res.status})`);
+          const fileData = await res.json();
+          parsed = JSON.parse(base64ToUtf8(fileData.content));
+        } else {
+          const res = await fetch(`./datos.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('No se encontró datos.json. Configura GitHub primero.');
+          parsed = await res.json();
+        }
+
+        if (!parsed || !Array.isArray(parsed.items)) throw new Error('Formato de datos.json inválido');
+
+        state.data = parsed;
+        state.selectedItemId = null;
+        state.selectedBoxId = null;
+        saveState(false);
+        setUnsavedIndicator(false);
+        closeSidePanel();
+        renderMap();
+        showToast('Inventario sincronizado desde GitHub');
+      } catch (err) {
+        console.error('Error sincronizando:', err);
+        showToast(err.message || 'Error al sincronizar', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 13. EXPORTAR / IMPORTAR JSON Y RESTAURAR EJEMPLO
+    // =========================================================================
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'datos.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Archivo datos.json exportado');
+    }
+
+    function triggerImport() {
+      document.getElementById('importFileInput').click();
+    }
+
+    function resetDemo() {
+      openConfirmModal(
+        'Restaurar datos de ejemplo',
+        '¿Deseas reemplazar el inventario actual por los datos de ejemplo del laboratorio?',
+        () => {
+          state.data = createDemoData();
+          state.selectedItemId = null;
+          state.selectedBoxId = null;
+          saveState();
+          closeSidePanel();
+          renderMap();
+          centerMap();
+          showToast('Datos de ejemplo restaurados');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 14. MODALES Y TOASTS
+    // =========================================================================
+    function openModal(title, htmlContent) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalContent').innerHTML = htmlContent;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      document.getElementById('modalContent').innerHTML = '';
+    }
+
+    function openConfirmModal(title, messageHtml, onConfirm) {
+      openModal(title, `
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">${messageHtml}</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-3.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+          <button type="button" id="confirmModalBtn" class="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-sm">Confirmar</button>
+        </div>
+      `);
+      document.getElementById('confirmModalBtn').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+    }
+
+    function showToast(msg, type = 'success', isHtml = false) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-2 rounded-xl text-xs font-semibold shadow-lg transition transform translate-y-2 opacity-0 ${
+        type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'
+      }`;
+      if (isHtml) toast.innerHTML = msg;
+      else toast.textContent = msg;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, isHtml ? 4500 : 2600);
+    }
+
+    // =========================================================================
+    // 15. EVENTOS Y ARRANQUE DE LA APLICACIÓN
+    // =========================================================================
+    function toggleMobMenu(force) {
+      const menu = document.getElementById('mobileMenuDropdown');
+      if (typeof force === 'boolean') menu.classList.toggle('hidden', !force);
+      else menu.classList.toggle('hidden');
+    }
+
+    document.getElementById('btnModeView').onclick = () => setMode('view');
+    document.getElementById('btnModeEdit').onclick = () => setMode('edit');
+    document.getElementById('btnClosePanel').onclick = closeSidePanel;
+    document.getElementById('btnZoomIn').onclick = () => setZoom(state.zoom + 0.15);
+    document.getElementById('btnZoomOut').onclick = () => setZoom(state.zoom - 0.15);
+    document.getElementById('btnCenterMap').onclick = centerMap;
+
+    document.getElementById('btnSaveGitHub').onclick = saveToGitHub;
+    document.getElementById('btnSyncGitHub').onclick = syncFromGitHub;
+    document.getElementById('btnConfigGitHub').onclick = openGitHubConfigModal;
+    document.getElementById('btnExport').onclick = exportJSON;
+    document.getElementById('btnImport').onclick = triggerImport;
+    document.getElementById('btnResetDemo').onclick = resetDemo;
+
+    document.getElementById('btnMobileMenu').onclick = (e) => {
+      e.stopPropagation();
+      toggleMobMenu();
+    };
+    document.getElementById('btnSaveGitHubMob').onclick = () => { saveToGitHub(); toggleMobMenu(false); };
+    document.getElementById('btnSyncGitHubMob').onclick = () => { syncFromGitHub(); toggleMobMenu(false); };
+    document.getElementById('btnConfigGitHubMob').onclick = () => { openGitHubConfigModal(); toggleMobMenu(false); };
+    document.getElementById('btnExportMob').onclick = () => { exportJSON(); toggleMobMenu(false); };
+    document.getElementById('btnImportMob').onclick = () => { triggerImport(); toggleMobMenu(false); };
+    document.getElementById('btnResetDemoMob').onclick = () => { resetDemo(); toggleMobMenu(false); };
+
+    document.getElementById('importFileInput').onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.items)) throw new Error('Formato inválido');
+          state.data = parsed;
+          state.selectedItemId = null;
+          state.selectedBoxId = null;
+          saveState();
+          closeSidePanel();
+          renderMap();
+          showToast('Inventario importado correctamente');
+        } catch {
+          showToast('El archivo JSON no tiene un formato válido', 'error');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    };
+
+    // Buscador
+    const searchInput = document.getElementById('globalSearchInput');
+    searchInput.addEventListener('input', (e) => runGlobalSearch(e.target.value));
+    document.getElementById('clearSearchBtn').onclick = () => {
+      searchInput.value = '';
+      runGlobalSearch('');
+      searchInput.focus();
+    };
+
+    // Cerrar menús / modal al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#btnMobileMenu') && !e.target.closest('#mobileMenuDropdown')) {
+        toggleMobMenu(false);
+      }
+      if (!e.target.closest('#globalSearchInput') && !e.target.closest('#searchDropdown')) {
+        document.getElementById('searchDropdown').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadState();
+      renderMap();
+      centerMap();
+    });
+  </script>
+</body>
+</html>
