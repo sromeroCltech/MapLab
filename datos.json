@@ -431,7 +431,182 @@
               "id": "box_mxjbku2k_u61sw",
               "code": "A4-01",
               "name": "Impresoras T8",
-              "components": []
+              "components": [
+                {
+                  "id": "cmp_mxjc4w34_8mavs",
+                  "name": "Impresoras T8",
+                  "qty": 6,
+                  "category": "Impresoras",
+                  "notes": "Mayoria impresoras con defectos y viejas"
+                }
+              ]
+            },
+            {
+              "id": "box_mxjc5lm6_pnp3r",
+              "code": "A4-02",
+              "name": "Drivers",
+              "components": [
+                {
+                  "id": "cmp_mxjcbx7l_h0t9i",
+                  "name": "Driver TB6600",
+                  "qty": 9,
+                  "category": "motores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxjcdeuk_x2tqp",
+                  "name": "Driver DM556",
+                  "qty": 3,
+                  "category": "motores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxjce6xo_os6vo",
+                  "name": "Driver 2H45B",
+                  "qty": 2,
+                  "category": "motores",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxjcf1ar_ywij3",
+                  "name": "Driver HBS860H",
+                  "qty": 1,
+                  "category": "motores",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjcg8lm_gez4h",
+              "code": "A4-03",
+              "name": "Cable UTP",
+              "components": [
+                {
+                  "id": "cmp_mxjcgmzu_isl2e",
+                  "name": "Cable UTP CatE5",
+                  "qty": 1,
+                  "category": "cables",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjci4a1_z3xbw",
+              "code": "A4-04",
+              "name": "Hub USB 3.0",
+              "components": [
+                {
+                  "id": "cmp_mxjcijao_ebyky",
+                  "name": "Hub USB 3.0",
+                  "qty": 3,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjcj1ew_sqlkz",
+              "code": "A4-05",
+              "name": "Componentes impresora 3D",
+              "components": [
+                {
+                  "id": "cmp_mxjck047_49djs",
+                  "name": "Componentes impresora 3D, bigtreech, extructores",
+                  "qty": 1,
+                  "category": "Impresoras",
+                  "notes": "varios"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxjckb0v_pku39",
+          "name": "Nivel 5",
+          "boxes": [
+            {
+              "id": "box_mxjclt9a_m27ql",
+              "code": "A5-01",
+              "name": "Tuercas remache M3 M4 M5",
+              "components": [
+                {
+                  "id": "cmp_mxjcm9ny_7jv82",
+                  "name": "Tuercas remache M3 M4 M5",
+                  "qty": 1,
+                  "category": "Tornillos",
+                  "notes": "Varias tuercas"
+                }
+              ]
+            },
+            {
+              "id": "box_mxjcml5a_wu7wa",
+              "code": "A5-02",
+              "name": "Tuerca remache 1/4",
+              "components": [
+                {
+                  "id": "cmp_mxjcmwnh_5dzba",
+                  "name": "Tuerca remache 1/4",
+                  "qty": 1,
+                  "category": "Tornillos",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjcow6s_gsf3i",
+              "code": "A5-03",
+              "name": "Tuercas hexagonales",
+              "components": [
+                {
+                  "id": "cmp_mxjcp6lw_izvi7",
+                  "name": "Tuercas hexagonales",
+                  "qty": 1,
+                  "category": "Tornillos",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjcpjy4_0asu7",
+              "code": "A5-04",
+              "name": "Escuadras",
+              "components": [
+                {
+                  "id": "cmp_mxjcr1kb_nlsbx",
+                  "name": "Escuadras para perfiles",
+                  "qty": 30,
+                  "category": "mecanico banda",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjcri2z_t2bs0",
+              "code": "A5-05",
+              "name": "Rodamientos y ejes",
+              "components": [
+                {
+                  "id": "cmp_mxjcrt6i_ryq3f",
+                  "name": "Rodamientos y ejes",
+                  "qty": 1,
+                  "category": "Mecanico",
+                  "notes": ""
+                }
+              ]
+            },
+            {
+              "id": "box_mxjcsgxn_nbb2r",
+              "code": "A5-06",
+              "name": "Soportes de caucho, patas",
+              "components": [
+                {
+                  "id": "cmp_mxjcstn8_9ouwm",
+                  "name": "Soportes de caucho, patas",
+                  "qty": 50,
+                  "category": "Mecanico",
+                  "notes": ""
+                }
+              ]
             }
           ]
         }
@@ -1011,7 +1186,7 @@
       "w": 130,
       "h": 580,
       "rotation": 0,
-      "notes": "",
+      "notes": "Se encuentran las impresoras 3D",
       "levels": []
     },
     {
