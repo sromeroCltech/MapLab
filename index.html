@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LabMap 2D — Inventario de Laboratorio de Electrónica</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -121,7 +122,7 @@
         </button>
       </div>
 
-      <!-- Menú GitHub / Exportar / Importar / Restaurar (Desktop) -->
+      <!-- Menú GitHub / Excel / Exportar / Importar / Restaurar (Desktop) -->
       <div class="hidden md:flex items-center gap-1.5">
         <button id="btnSaveGitHub" class="relative px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition flex items-center gap-1.5 shadow-sm" title="Guardar cambios en GitHub (datos.json)">
           <span id="unsavedDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white" title="Cambios sin subir a GitHub"></span>
@@ -144,11 +145,17 @@
 
         <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
 
+        <button id="btnExportExcel" class="px-2.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-xl transition flex items-center gap-1" title="Descargar inventario en Excel (.xlsx)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Excel</span>
+        </button>
         <button id="btnExport" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition flex items-center gap-1" title="Exportar JSON local">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>Exportar</span>
+          <span>JSON</span>
         </button>
         <button id="btnImport" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition flex items-center gap-1" title="Importar JSON local">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -169,13 +176,14 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
           </svg>
         </button>
-        <div id="mobileMenuDropdown" class="hidden absolute right-0 mt-1.5 w-48 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50 divide-y divide-slate-100">
+        <div id="mobileMenuDropdown" class="hidden absolute right-0 mt-1.5 w-52 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50 divide-y divide-slate-100">
           <div class="py-1">
             <button id="btnSaveGitHubMob" class="w-full text-left px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">Guardar en GitHub</button>
             <button id="btnSyncGitHubMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Sincronizar desde GitHub</button>
             <button id="btnConfigGitHubMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Configurar GitHub</button>
           </div>
           <div class="py-1">
+            <button id="btnExportExcelMob" class="w-full text-left px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">Descargar Excel (.xlsx)</button>
             <button id="btnExportMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Exportar JSON</button>
             <button id="btnImportMob" class="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50">Importar JSON</button>
             <button id="btnResetDemoMob" class="w-full text-left px-3 py-2 text-xs text-rose-600 hover:bg-rose-50">Restaurar ejemplo</button>
@@ -1806,8 +1814,114 @@
     }
 
     // =========================================================================
-    // 13. EXPORTAR / IMPORTAR JSON Y RESTAURAR EJEMPLO
+    // 13. EXPORTAR EXCEL (.xlsx) / JSON / IMPORTAR Y RESTAURAR EJEMPLO
     // =========================================================================
+    function exportExcel() {
+      const componentRows = [];
+      const locationRows = [];
+
+      state.data.items.forEach(item => {
+        const stats = getItemStats(item);
+        let totalUnits = 0;
+
+        if (isStorageItem(item) && Array.isArray(item.levels)) {
+          item.levels.forEach(lvl => {
+            (lvl.boxes || []).forEach(box => {
+              const comps = Array.isArray(box.components) ? box.components : [];
+              comps.forEach(comp => {
+                const qty = Number(comp.qty) || 0;
+                totalUnits += qty;
+                componentRows.push({
+                  'Componente': comp.name || '',
+                  'Cantidad': qty,
+                  'Categoría': comp.category || '',
+                  'Ubicación Completa': `${item.code} (${item.name}) > ${lvl.name} > ${box.code} (${box.name})`,
+                  'Código Mueble': item.code || '',
+                  'Mueble / Estante': item.name || '',
+                  'Tipo': item.type || '',
+                  'Nivel / Cajón': lvl.name || '',
+                  'Código Caja': box.code || '',
+                  'Nombre Caja': box.name || '',
+                  'Notas': comp.notes || ''
+                });
+              });
+            });
+          });
+        }
+
+        locationRows.push({
+          'Código': item.code || '',
+          'Nombre': item.name || '',
+          'Tipo': item.type || '',
+          'Niveles / Cajones': stats.levels,
+          'Total Cajas': stats.boxes,
+          'Tipos de Componentes': stats.components,
+          'Unidades Totales': totalUnits,
+          'Notas': item.notes || ''
+        });
+      });
+
+      const dateStr = new Date().toISOString().slice(0, 10);
+
+      // Si SheetJS cargó correctamente, generamos un archivo Excel real (.xlsx) con 2 hojas
+      if (typeof XLSX !== 'undefined') {
+        const wb = XLSX.utils.book_new();
+
+        const wsComp = XLSX.utils.json_to_sheet(
+          componentRows.length > 0
+            ? componentRows
+            : [{ 'Componente': 'Sin componentes registrados', 'Cantidad': 0, 'Categoría': '', 'Ubicación Completa': '' }]
+        );
+        wsComp['!cols'] = [
+          { wch: 34 }, // Componente
+          { wch: 11 }, // Cantidad
+          { wch: 16 }, // Categoría
+          { wch: 52 }, // Ubicación Completa
+          { wch: 14 }, // Código Mueble
+          { wch: 28 }, // Mueble / Estante
+          { wch: 12 }, // Tipo
+          { wch: 20 }, // Nivel / Cajón
+          { wch: 13 }, // Código Caja
+          { wch: 22 }, // Nombre Caja
+          { wch: 30 }  // Notas
+        ];
+        XLSX.utils.book_append_sheet(wb, wsComp, 'Inventario');
+
+        const wsLoc = XLSX.utils.json_to_sheet(locationRows);
+        wsLoc['!cols'] = [
+          { wch: 14 }, // Código
+          { wch: 32 }, // Nombre
+          { wch: 14 }, // Tipo
+          { wch: 18 }, // Niveles
+          { wch: 13 }, // Cajas
+          { wch: 22 }, // Tipos de Componentes
+          { wch: 18 }, // Unidades Totales
+          { wch: 36 }  // Notas
+        ];
+        XLSX.utils.book_append_sheet(wb, wsLoc, 'Resumen Muebles');
+
+        XLSX.writeFile(wb, `Inventario_LabMap_${dateStr}.xlsx`);
+        showToast(`Excel descargado (${componentRows.length} componentes)`);
+        return;
+      }
+
+      // Respaldo automático en CSV compatible con Excel (UTF-8 con BOM) si no hay conexión al CDN
+      const headers = ['Componente', 'Cantidad', 'Categoría', 'Ubicación Completa', 'Código Mueble', 'Mueble / Estante', 'Tipo', 'Nivel / Cajón', 'Código Caja', 'Nombre Caja', 'Notas'];
+      const escCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(escCsv).join(','),
+        ...componentRows.map(r => headers.map(h => escCsv(r[h])).join(','))
+      ];
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Inventario_LabMap_${dateStr}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`CSV para Excel descargado (${componentRows.length} componentes)`);
+    }
+
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1905,6 +2019,7 @@
     document.getElementById('btnSaveGitHub').onclick = saveToGitHub;
     document.getElementById('btnSyncGitHub').onclick = syncFromGitHub;
     document.getElementById('btnConfigGitHub').onclick = openGitHubConfigModal;
+    document.getElementById('btnExportExcel').onclick = exportExcel;
     document.getElementById('btnExport').onclick = exportJSON;
     document.getElementById('btnImport').onclick = triggerImport;
     document.getElementById('btnResetDemo').onclick = resetDemo;
@@ -1916,6 +2031,7 @@
     document.getElementById('btnSaveGitHubMob').onclick = () => { saveToGitHub(); toggleMobMenu(false); };
     document.getElementById('btnSyncGitHubMob').onclick = () => { syncFromGitHub(); toggleMobMenu(false); };
     document.getElementById('btnConfigGitHubMob').onclick = () => { openGitHubConfigModal(); toggleMobMenu(false); };
+    document.getElementById('btnExportExcelMob').onclick = () => { exportExcel(); toggleMobMenu(false); };
     document.getElementById('btnExportMob').onclick = () => { exportJSON(); toggleMobMenu(false); };
     document.getElementById('btnImportMob').onclick = () => { triggerImport(); toggleMobMenu(false); };
     document.getElementById('btnResetDemoMob').onclick = () => { resetDemo(); toggleMobMenu(false); };
