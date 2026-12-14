@@ -1131,6 +1131,38 @@
         {
           "id": "lvl_mxj4dmee_aqdvp",
           "name": "Repisa 1",
+          "boxes": [
+            {
+              "id": "box_mxna2spv_zzzfw",
+              "code": "Cajon 1",
+              "name": "Caja herramientas",
+              "components": [
+                {
+                  "id": "cmp_mxna3asr_aekgs",
+                  "name": "martillos",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxna3vz3_tkhhm",
+                  "name": "destornilladores",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxna1m4a_hp7kj",
+          "name": "Nivel 2",
+          "boxes": []
+        },
+        {
+          "id": "lvl_mxna1ph0_8d7uf",
+          "name": "Nivel 3",
           "boxes": []
         }
       ]
