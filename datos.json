@@ -1,1649 +1,1931 @@
 {
-  "items": [
-    {
-      "id": "item_est_a",
-      "code": "EST-A",
-      "name": "Estante Componentes SKL180",
-      "type": "estante",
-      "color": "slate",
-      "x": 30,
-      "y": 130,
-      "w": 130,
-      "h": 140,
-      "rotation": 0,
-      "notes": "Sensores actuadores controladores",
-      "levels": [
-        {
-          "id": "lvl_a1",
-          "name": "Nivel 1 (Superior)",
-          "boxes": [
-            {
-              "id": "box_a1_1",
-              "code": "A1-01",
-              "name": "Acoples neumaticos",
-              "components": [
-                {
-                  "id": "cmp_3",
-                  "name": "Acoples neumaticos",
-                  "qty": 100,
-                  "category": "Gripper",
-                  "notes": "mangueras, acoples mangueras, acople gripper"
-                }
-              ]
-            },
-            {
-              "id": "box_a1_2",
-              "code": "A1-02",
-              "name": "GRIPPER",
-              "components": [
-                {
-                  "id": "cmp_4",
-                  "name": "Gripper MHS4-16D",
-                  "qty": 7,
-                  "category": "Gripper",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj82au3_j0g4n",
-              "code": "A1-03",
-              "name": "Modulos",
-              "components": [
-                {
-                  "id": "cmp_mxj84k1c_wd6ny",
-                  "name": "Regulador voltaje MT3608",
-                  "qty": 6,
-                  "category": "electronico SKL180",
-                  "notes": "VOLTAJE"
-                },
-                {
-                  "id": "cmp_mxj867fy_62ivy",
-                  "name": "Puente h L298N",
-                  "qty": 8,
-                  "category": "SKL 180",
-                  "notes": "SKL180"
-                },
-                {
-                  "id": "cmp_mxj86xjx_em6f3",
-                  "name": "SD CARD Modulo",
-                  "qty": 1,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj88a6k_u6a36",
-                  "name": "Modulo sensor vibracion",
-                  "qty": 2,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj88yms_jj76z",
-                  "name": "Sensor de Gases",
-                  "qty": 1,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj89vpu_zho9b",
-                  "name": "Touch Sensor",
-                  "qty": 1,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj8adsy_urpgc",
-                  "name": "Modulo USB 4 port",
-                  "qty": 1,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj8biia_izdwi",
-                  "name": "sensor temperatura gy-906",
-                  "qty": 2,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj8cf2w_rv3lx",
-                  "name": "modulo ethernet",
-                  "qty": 3,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj8csrk_8ljqj",
-                  "name": "modulo usb Host Shiel",
-                  "qty": 1,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj8dc1c_4ufrw",
-                  "name": "modulo bluetooth",
-                  "qty": 2,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj8rrdh_9vl04",
-              "code": "A1-04",
-              "name": "Sensores",
-              "components": [
-                {
-                  "id": "cmp_mxj8thn5_y0our",
-                  "name": "Sensor TCRT",
-                  "qty": 30,
-                  "category": "sensores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj941bb_tyv0i",
-                  "name": "sensor herradura",
-                  "qty": 22,
-                  "category": "sensores",
-                  "notes": "sensores herradura skl180"
-                },
-                {
-                  "id": "cmp_mxj953n9_udkdq",
-                  "name": "sensor herradura omron",
-                  "qty": 4,
-                  "category": "sensores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj95o3h_ksp1z",
-                  "name": "sensor laser omron",
-                  "qty": 4,
-                  "category": "sensores",
-                  "notes": "sensores BULL"
-                },
-                {
-                  "id": "cmp_mxj96g3y_ik8ii",
-                  "name": "sensor herradura sutago",
-                  "qty": 3,
-                  "category": "sensores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj97th1_xpxud",
-                  "name": "sensor sutago digital 3",
-                  "qty": 1,
-                  "category": "sensores",
-                  "notes": "sensor linea"
-                },
-                {
-                  "id": "cmp_mxj989mt_3j0ie",
-                  "name": "sensor sutago digital 6",
-                  "qty": 2,
-                  "category": "sensores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj99e2l_qdlhm",
-                  "name": "sensor sutago analogo",
-                  "qty": 3,
-                  "category": "sensores",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj9bjd1_riz66",
-              "code": "A1-05",
-              "name": "Motorreductor eje largo",
-              "components": [
-                {
-                  "id": "cmp_mxj9c0h8_5njlj",
-                  "name": "Motorreductor eje largo",
-                  "qty": 10,
-                  "category": "motores",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj9e2po_u2n8w",
-              "code": "A1-06",
-              "name": "servos",
-              "components": [
-                {
-                  "id": "cmp_mxj9ehpo_onuz0",
-                  "name": "Servomotor DS3218",
-                  "qty": 3,
-                  "category": "motores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj9eyf8_orkum",
-                  "name": "Servomotor mg996r",
-                  "qty": 1,
-                  "category": "motores",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj9fkbw_2lel3",
-              "code": "A1-07",
-              "name": "Reles",
-              "components": [
-                {
-                  "id": "cmp_mxj9ia0k_ilm5g",
-                  "name": "modulo rele 1 canal",
-                  "qty": 10,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj9irqc_lj4ue",
-                  "name": "modulo rele 2 canales",
-                  "qty": 2,
-                  "category": "modulos",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj9jalw_dpdw5",
-                  "name": "modulo rele 4 canales",
-                  "qty": 11,
-                  "category": "modulos",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj9jqz8_05h6n",
-                  "name": "modulo rele 8 canales",
-                  "qty": 1,
-                  "category": "Modulos sin usar",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj9l6ys_wnblm",
-              "code": "A1-07",
-              "name": "cables conectores",
-              "components": [
-                {
-                  "id": "cmp_mxj9lq6b_7m3ix",
-                  "name": "conectores jumper impresora interna",
-                  "qty": 3,
-                  "category": "cables",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj9ma6r_zuyca",
-              "code": "A1-08",
-              "name": "ESP32",
-              "components": [
-                {
-                  "id": "cmp_mxj9mtab_fykka",
-                  "name": "ESP32S3",
-                  "qty": 6,
-                  "category": "controlador",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj9ning_35z4t",
-                  "name": "PCB conectores ESP32S3",
-                  "qty": 5,
-                  "category": "controlador",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjb8z15_ccucc",
-              "code": "A1-09",
-              "name": "Motores nema 17",
-              "components": [
-                {
-                  "id": "cmp_mxjb9m9s_bd4oz",
-                  "name": "Motores nema 17",
-                  "qty": 10,
-                  "category": "motores",
-                  "notes": "motores viejos"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_a2",
-          "name": "Nivel 2 (Medio)",
-          "boxes": [
-            {
-              "id": "box_a2_1",
-              "code": "A2-01",
-              "name": "RS232",
-              "components": [
-                {
-                  "id": "cmp_6",
-                  "name": "Modulo RS232",
-                  "qty": 2,
-                  "category": "modulos",
-                  "notes": "Surtido"
-                },
-                {
-                  "id": "cmp_7",
-                  "name": "Cable RS232",
-                  "qty": 2,
-                  "category": "cables",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjba75k_ixc9o",
-              "code": "A2-03",
-              "name": "Resistencias varias",
-              "components": [
-                {
-                  "id": "cmp_mxjbal55_eirji",
-                  "name": "Resistencias varias",
-                  "qty": 1,
-                  "category": "resistencias",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxjbay80_wm3oz",
-                  "name": "Condensadores Diodos",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjbehsq_exlh2",
-              "code": "A2-03",
-              "name": "Borneras terminales 2 y 3 pines",
-              "components": [
-                {
-                  "id": "cmp_mxjbf94a_j4gsj",
-                  "name": "Borneras terminales 2 pines",
-                  "qty": 10,
-                  "category": "PCBs",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxjbflpf_c86w7",
-                  "name": "Borneras terminales 3 pines",
-                  "qty": 10,
-                  "category": "PCBs",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxjbgc8i_michx",
-          "name": "Nivel 3",
-          "boxes": [
-            {
-              "id": "box_mxjbgwmi_56gxy",
-              "code": "A3-01",
-              "name": "Motobombas",
-              "components": [
-                {
-                  "id": "cmp_mxjbh876_3xbgi",
-                  "name": "Bomba aire",
-                  "qty": 8,
-                  "category": "Gripper",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxjbhtaa_uqslb",
-                  "name": "Electrovalvula 12v",
-                  "qty": 8,
-                  "category": "Gripper",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjbige3_s20q0",
-              "code": "A3-02",
-              "name": "Panel control pruebas",
-              "components": [
-                {
-                  "id": "cmp_mxjbisr7_die7e",
-                  "name": "Tablero control pruebas",
-                  "qty": 1,
-                  "category": "pruebas",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxjbj3qz_6bnt2",
-          "name": "Nivel 4",
-          "boxes": [
-            {
-              "id": "box_mxjbku2k_u61sw",
-              "code": "A4-01",
-              "name": "Impresoras T8",
-              "components": [
-                {
-                  "id": "cmp_mxjc4w34_8mavs",
-                  "name": "Impresoras T8",
-                  "qty": 6,
-                  "category": "Impresoras",
-                  "notes": "Mayoria impresoras con defectos y viejas"
-                }
-              ]
-            },
-            {
-              "id": "box_mxjc5lm6_pnp3r",
-              "code": "A4-02",
-              "name": "Drivers",
-              "components": [
-                {
-                  "id": "cmp_mxjcbx7l_h0t9i",
-                  "name": "Driver TB6600",
-                  "qty": 9,
-                  "category": "motores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxjcdeuk_x2tqp",
-                  "name": "Driver DM556",
-                  "qty": 3,
-                  "category": "motores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxjce6xo_os6vo",
-                  "name": "Driver 2H45B",
-                  "qty": 2,
-                  "category": "motores",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxjcf1ar_ywij3",
-                  "name": "Driver HBS860H",
-                  "qty": 1,
-                  "category": "motores",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjcg8lm_gez4h",
-              "code": "A4-03",
-              "name": "Cable UTP",
-              "components": [
-                {
-                  "id": "cmp_mxjcgmzu_isl2e",
-                  "name": "Cable UTP CatE5",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjci4a1_z3xbw",
-              "code": "A4-04",
-              "name": "Hub USB 3.0",
-              "components": [
-                {
-                  "id": "cmp_mxjcijao_ebyky",
-                  "name": "Hub USB 3.0",
-                  "qty": 3,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjcj1ew_sqlkz",
-              "code": "A4-05",
-              "name": "Componentes impresora 3D",
-              "components": [
-                {
-                  "id": "cmp_mxjck047_49djs",
-                  "name": "Componentes impresora 3D, bigtreech, extructores",
-                  "qty": 1,
-                  "category": "Impresoras",
-                  "notes": "varios"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxjckb0v_pku39",
-          "name": "Nivel 5",
-          "boxes": [
-            {
-              "id": "box_mxjclt9a_m27ql",
-              "code": "A5-01",
-              "name": "Tuercas remache M3 M4 M5",
-              "components": [
-                {
-                  "id": "cmp_mxjcm9ny_7jv82",
-                  "name": "Tuercas remache M3 M4 M5",
-                  "qty": 1,
-                  "category": "Tornillos",
-                  "notes": "Varias tuercas"
-                }
-              ]
-            },
-            {
-              "id": "box_mxjcml5a_wu7wa",
-              "code": "A5-02",
-              "name": "Tuerca remache 1/4",
-              "components": [
-                {
-                  "id": "cmp_mxjcmwnh_5dzba",
-                  "name": "Tuerca remache 1/4",
-                  "qty": 1,
-                  "category": "Tornillos",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjcow6s_gsf3i",
-              "code": "A5-03",
-              "name": "Tuercas hexagonales",
-              "components": [
-                {
-                  "id": "cmp_mxjcp6lw_izvi7",
-                  "name": "Tuercas hexagonales",
-                  "qty": 1,
-                  "category": "Tornillos",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjcpjy4_0asu7",
-              "code": "A5-04",
-              "name": "Escuadras",
-              "components": [
-                {
-                  "id": "cmp_mxjcr1kb_nlsbx",
-                  "name": "Escuadras para perfiles",
-                  "qty": 30,
-                  "category": "mecanico banda",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjcri2z_t2bs0",
-              "code": "A5-05",
-              "name": "Rodamientos y ejes",
-              "components": [
-                {
-                  "id": "cmp_mxjcrt6i_ryq3f",
-                  "name": "Rodamientos y ejes",
-                  "qty": 1,
-                  "category": "Mecanico",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxjcsgxn_nbb2r",
-              "code": "A5-06",
-              "name": "Soportes de caucho, patas",
-              "components": [
-                {
-                  "id": "cmp_mxjcstn8_9ouwm",
-                  "name": "Soportes de caucho, patas",
-                  "qty": 50,
-                  "category": "Mecanico",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "item_est_b",
-      "code": "EST-B",
-      "name": "Estante Tornillos y comp. Banda",
-      "type": "estante",
-      "color": "slate",
-      "x": 30,
-      "y": 30,
-      "w": 380,
-      "h": 90,
-      "rotation": 0,
-      "notes": "Estante Tornillos y comp. Banda",
-      "levels": [
-        {
-          "id": "lvl_b1",
-          "name": "Nivel 1 (Placas)",
-          "boxes": [
-            {
-              "id": "box_b1_1",
-              "code": "B1-01",
-              "name": "Nivel 1 caja 1",
-              "components": [
-                {
-                  "id": "cmp_8",
-                  "name": "Retornos PLA STM",
-                  "qty": 6,
-                  "category": "STM",
-                  "notes": "Retornos"
-                }
-              ]
-            },
-            {
-              "id": "box_mxj6mo9y_uw5cb",
-              "code": "B1-02",
-              "name": "Pedazos Cadena STM",
-              "components": []
-            },
-            {
-              "id": "box_mxj6nmyk_7tw0o",
-              "code": "B1-03",
-              "name": "Cables Video HDMI, VGA",
-              "components": [
-                {
-                  "id": "cmp_mxj6nyuc_gcbyz",
-                  "name": "Cables Video HDMI, VGA",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj6ojo2_0x9rk",
-              "code": "B1-04",
-              "name": "Rollos termicos",
-              "components": [
-                {
-                  "id": "cmp_mxj6oxmr_dbhlp",
-                  "name": "Rollos termicos",
-                  "qty": 1,
-                  "category": "Impresoras",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_b2",
-          "name": "Nivel 2",
-          "boxes": [
-            {
-              "id": "box_b2_1",
-              "code": "B2-01",
-              "name": "PCBs",
-              "components": [
-                {
-                  "id": "cmp_11",
-                  "name": "PCB Corriente - voltaje",
-                  "qty": 22,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_12",
-                  "name": "PCB sensores",
-                  "qty": 35,
-                  "category": "SKL 180",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_13",
-                  "name": "PCB estacion arduino",
-                  "qty": 18,
-                  "category": "SITM",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj6uzej_xabv3",
-              "code": "B2-02",
-              "name": "Regletas plasticas",
-              "components": [
-                {
-                  "id": "cmp_mxj6vckh_l6fwo",
-                  "name": "Protoboard",
-                  "qty": 2,
-                  "category": "electronica",
-                  "notes": "pruebas"
-                },
-                {
-                  "id": "cmp_mxj6vp95_vec5q",
-                  "name": "Regletas plasticas",
-                  "qty": 2,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj6x48w_2t4ne",
-              "code": "B2-03",
-              "name": "Cables usb-a a usb-mini",
-              "components": [
-                {
-                  "id": "cmp_mxj6xils_k1b37",
-                  "name": "Cables usb-a a usb-mini",
-                  "qty": 10,
-                  "category": "cables",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj6yj3b_eb6av",
-              "code": "B2-04",
-              "name": "Componentes brazo Dobot magician",
-              "components": [
-                {
-                  "id": "cmp_mxj6yyxb_kpy1a",
-                  "name": "Componentes brazo Dobot magician",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxj6z55j_0qtht",
-          "name": "Nivel 3",
-          "boxes": [
-            {
-              "id": "box_mxj7656h_11uey",
-              "code": "B3-01",
-              "name": "Caja tornillos",
-              "components": [
-                {
-                  "id": "cmp_mxj76kg9_10gq6",
-                  "name": "Tornillos",
-                  "qty": 1,
-                  "category": "Tornillos",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj784yo_xigwh",
-              "code": "B3-02",
-              "name": "Nema 34",
-              "components": [
-                {
-                  "id": "cmp_mxj78ksh_uya57",
-                  "name": "Nema 34",
-                  "qty": 1,
-                  "category": "motores",
-                  "notes": "Motor banda"
-                }
-              ]
-            },
-            {
-              "id": "box_mxj79f2n_oyr18",
-              "code": "B3-03",
-              "name": "Cable _USB-a a USB mini",
-              "components": [
-                {
-                  "id": "cmp_mxj7a2ou_h7ppl",
-                  "name": "cable USB-a a USB mini",
-                  "qty": 10,
-                  "category": "cables",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj7akd3_9y6gr",
-              "code": "B3-04",
-              "name": "Riel DIN",
-              "components": [
-                {
-                  "id": "cmp_mxj7b69y_mwnvr",
-                  "name": "Riel DIN",
-                  "qty": 2,
-                  "category": "STM",
-                  "notes": "Riel para banda o tableros de control"
-                }
-              ]
-            },
-            {
-              "id": "box_mxj7bin3_6j64q",
-              "code": "B3-05",
-              "name": "Breakers",
-              "components": [
-                {
-                  "id": "cmp_mxj7bufy_hlxwv",
-                  "name": "Breakers",
-                  "qty": 1,
-                  "category": "STM",
-                  "notes": "Breakers"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxj7c0tq_f74wn",
-          "name": "Nivel 4",
-          "boxes": [
-            {
-              "id": "box_mxj7chjx_3wm2i",
-              "code": "B4-01",
-              "name": "Tornillos y tuercas",
-              "components": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "item_gab_1",
-      "code": "GAB-1",
-      "name": "Gabinete azul de skl 180 y banda STM",
-      "type": "gabinete",
-      "color": "sky",
-      "x": 500,
-      "y": 170,
-      "w": 250,
-      "h": 70,
-      "rotation": 0,
-      "notes": "partes electronicas y mecanicas SKL180",
-      "levels": [
-        {
-          "id": "lvl_g1",
-          "name": "nivel 1 gabinete",
-          "boxes": [
-            {
-              "id": "box_g1_1",
-              "code": "G1-01",
-              "name": "Bisagras 40*40",
-              "components": [
-                {
-                  "id": "cmp_mxj5llfr_qetpr",
-                  "name": "Bisagras 40*40",
-                  "qty": 10,
-                  "category": "mecanico SKL180",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5jzd4_ti02p",
-              "code": "G1-02",
-              "name": "Cables USB impresora T8",
-              "components": [
-                {
-                  "id": "cmp_mxj5mspy_06gtg",
-                  "name": "Cables USB impresora T8",
-                  "qty": 15,
-                  "category": "cables",
-                  "notes": "Cable ponchado y sin ponchar"
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5ngye_o1j12",
-              "code": "G1-03",
-              "name": "Correas dentadas",
-              "components": [
-                {
-                  "id": "cmp_mxj5nzty_86q4t",
-                  "name": "correas dentadaas",
-                  "qty": 1,
-                  "category": "mecanico SKL180",
-                  "notes": "varias correas"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_g2",
-          "name": "nivel 2 gabinete",
-          "boxes": [
-            {
-              "id": "box_g2_1",
-              "code": "G2-01",
-              "name": "Fusibles",
-              "components": [
-                {
-                  "id": "cmp_16",
-                  "name": "Fusibles 3A",
-                  "qty": 10,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_17",
-                  "name": "Fusibles 10A",
-                  "qty": 30,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj5qf1p_x3o7d",
-                  "name": "Fusibles 1A",
-                  "qty": 12,
-                  "category": "electronica",
-                  "notes": "varios"
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5olba_4ppgz",
-              "code": "G2-02",
-              "name": "Cadena plastica porta cables",
-              "components": [
-                {
-                  "id": "cmp_mxj5rn05_7kkq0",
-                  "name": "cadena 7*7",
-                  "qty": 1,
-                  "category": "mecanico SKL180",
-                  "notes": "varios trozos"
-                },
-                {
-                  "id": "cmp_mxj5s34l_g2ze8",
-                  "name": "cadena 10*10",
-                  "qty": 1,
-                  "category": "mecanico SKL180",
-                  "notes": "varios"
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5sj2t_e1art",
-              "code": "G2-03",
-              "name": "Power Swich",
-              "components": [
-                {
-                  "id": "cmp_mxj5t0f1_l1tug",
-                  "name": "Power Swich",
-                  "qty": 7,
-                  "category": "electronica",
-                  "notes": "entrada voltaje con interruptor"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxj5task_2axjh",
-          "name": "Nivel 3 gabinete",
-          "boxes": [
-            {
-              "id": "box_mxj5u9uk_yfvfc",
-              "code": "G3-01",
-              "name": "Cables para arduino",
-              "components": [
-                {
-                  "id": "cmp_mxj5urz8_playh",
-                  "name": "cables cortos y largos arduino",
-                  "qty": 10,
-                  "category": "electronica",
-                  "notes": "varios"
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5v7bw_p41jz",
-              "code": "G3-02",
-              "name": "lectores",
-              "components": [
-                {
-                  "id": "cmp_mxj5vsfg_vr2bu",
-                  "name": "Lectores codigos de barras",
-                  "qty": 5,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5wi3w_bam40",
-              "code": "G3-03",
-              "name": "Conectores ponchados",
-              "components": [
-                {
-                  "id": "cmp_mxj5x22b_ctib4",
-                  "name": "Conectores para ponchar 2-3 pines",
-                  "qty": 10,
-                  "category": "electronica",
-                  "notes": "varios"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxj5xau3_q5xaf",
-          "name": "Nivel 4 gabinete",
-          "boxes": [
-            {
-              "id": "box_mxj5xkyz_rmtfl",
-              "code": "G4-01",
-              "name": "Motores nema",
-              "components": [
-                {
-                  "id": "cmp_mxj5y4yb_005a5",
-                  "name": "motor nema 24",
-                  "qty": 4,
-                  "category": "motores",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5ypbn_11la9",
-              "code": "G4-02",
-              "name": "Cables USB, macho macho",
-              "components": [
-                {
-                  "id": "cmp_mxj5z90r_6yz9e",
-                  "name": "cable USB macho macho",
-                  "qty": 8,
-                  "category": "cables",
-                  "notes": ""
-                }
-              ]
-            },
-            {
-              "id": "box_mxj5zqar_xoyje",
-              "code": "G4-03",
-              "name": "Boton Stop, Selector",
-              "components": [
-                {
-                  "id": "cmp_mxj608kj_2xhcs",
-                  "name": "Boton STOP NO, NC",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj60jm3_zffob",
-                  "name": "Selector 2P NO, NC",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "item_mesa_1",
-      "code": "MESA-1",
-      "name": "Mesa Central de Pruebas y Soldadura",
-      "type": "mesa",
-      "color": "rose",
-      "x": 430,
-      "y": 40,
-      "w": 390,
-      "h": 90,
-      "rotation": 0,
-      "notes": "Cuenta con 2 fuentes reguladas DC, osciloscopio de 100MHz y tapete antiestático.",
-      "levels": []
-    },
-    {
-      "id": "item_ref_1",
-      "code": "ACCESO",
-      "name": "Puerta Principal",
-      "type": "referencia",
-      "color": "slate",
-      "x": 420,
-      "y": 670,
-      "w": 160,
-      "h": 44,
-      "rotation": 0,
-      "notes": "Entrada al laboratorio de electrónica.",
-      "levels": []
-    },
-    {
-      "id": "item_mxj4dmee_uwrvb",
-      "code": "ARM-1",
-      "name": "Armario 1",
-      "type": "armario",
-      "color": "rose",
-      "x": 30,
-      "y": 290,
-      "w": 120,
-      "h": 130,
-      "rotation": 0,
-      "notes": "",
-      "levels": [
-        {
-          "id": "lvl_mxj4dmee_aqdvp",
-          "name": "Repisa 1",
-          "boxes": [
-            {
-              "id": "box_mxna2spv_zzzfw",
-              "code": "Cajon 1",
-              "name": "Caja herramientas",
-              "components": [
-                {
-                  "id": "cmp_mxna3asr_aekgs",
-                  "name": "martillos",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxna3vz3_tkhhm",
-                  "name": "destornilladores",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxnb0gv8_hlvwz",
-                  "name": "Cintas",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxndrmnp_lw1sd",
-                  "name": "cortafrios",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxndt6yz_qv1fe",
-                  "name": "limpiador",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxndtnj6_b0l5d",
-                  "name": "llaves bristol",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxndxln1_a294i",
-                  "name": "remachadora",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxndyb1r_aqpjw",
-                  "name": "metro",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxna1m4a_hp7kj",
-          "name": "cajon 1",
-          "boxes": [
-            {
-              "id": "box_mxndzcmc_keehj",
-              "code": "CAJON 1",
-              "name": "A1",
-              "components": [
-                {
-                  "id": "cmp_mxne0puo_jdgom",
-                  "name": "Rodamientos y ejes",
-                  "qty": 1,
-                  "category": "Mecanico",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxne11a8_qnksd",
-                  "name": "martillos",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxne2d6h_9x5z6",
-                  "name": "pinzas de presión",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxne3bcm_gqsfd",
-                  "name": "EJES",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxne4o0d_ou3a5",
-                  "name": "Pinza para anillos seeger",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxne502t_9uket",
-                  "name": "hombre solo",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxna1ph0_8d7uf",
-          "name": "cajon 2",
-          "boxes": [
-            {
-              "id": "box_mxne5yit_peadl",
-              "code": "CAJON-2",
-              "name": "cajon 2",
-              "components": [
-                {
-                  "id": "cmp_mxnebcur_6aq7q",
-                  "name": "impresoras internas",
-                  "qty": 1,
-                  "category": "electronico SKL180",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxnec0a2_pzx7g",
-                  "name": "lijas",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxnf9365_73yxh",
-                  "name": "partes de motortol",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxnf9e7x_x1s06",
-                  "name": "trapos",
-                  "qty": 1,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxnf9v5x_b2o4d",
-                  "name": "manguera minibanda",
-                  "qty": 1,
-                  "category": "Mecanico Estacion",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "item_mxj4dwdg_0jjck",
-      "code": "ARM-2",
-      "name": "Armario 2",
-      "type": "armario",
-      "color": "slate",
-      "x": 30,
-      "y": 430,
-      "w": 120,
-      "h": 130,
-      "rotation": 0,
-      "notes": "",
-      "levels": [
-        {
-          "id": "lvl_mxj4dwdg_wuozf",
-          "name": "Repisa 1",
-          "boxes": [
-            {
-              "id": "box_mxnfilo2_q4bci",
-              "code": "CAJA-1",
-              "name": "PLA",
-              "components": [
-                {
-                  "id": "cmp_mxnfj33t_kitkl",
-                  "name": "PLA",
-                  "qty": 2,
-                  "category": "Impresoras",
-                  "notes": "rollos pla"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxnfn27s_pqikg",
-          "name": "Nivel 2",
-          "boxes": [
-            {
-              "id": "box_mxnfn6ls_enle8",
-              "code": "CAJA-2",
-              "name": "Tubos",
-              "components": [
-                {
-                  "id": "cmp_mxnfnmnc_2skk0",
-                  "name": "Tubos de muestra de sangre",
-                  "qty": 1,
-                  "category": "tubos",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxnfnr80_7ouni",
-          "name": "Nivel 3",
-          "boxes": [
-            {
-              "id": "box_mxnfrrgo_ycx0t",
-              "code": "CAJA-3",
-              "name": "Nivel 3",
-              "components": [
-                {
-                  "id": "cmp_mxnftb00_xx8oz",
-                  "name": "Taladros",
-                  "qty": 3,
-                  "category": "herramientas",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxng5ryn_xqzn9",
-                  "name": "extenciones, multitomas",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxng6hnp_kq9km",
-                  "name": "fuente regulable 9v",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxnfnsyh_1rmgr",
-          "name": "Nivel 4",
-          "boxes": [
-            {
-              "id": "box_mxng717f_x4zut",
-              "code": "CAJA-4",
-              "name": "cargadores",
-              "components": [
-                {
-                  "id": "cmp_mxng8fy6_cdda0",
-                  "name": "Fuente 12v",
-                  "qty": 4,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxng8rdh_eg6lg",
-                  "name": "Fuente 20-24v",
-                  "qty": 10,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxng9g7d_na6j0",
-                  "name": "cables de cargadores",
-                  "qty": 9,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "item_mxj4ephw_8pll9",
-      "code": "ARM-3",
-      "name": "Armario 3",
-      "type": "armario",
-      "color": "slate",
-      "x": 30,
-      "y": 570,
-      "w": 120,
-      "h": 100,
-      "rotation": 0,
-      "notes": "",
-      "levels": [
-        {
-          "id": "lvl_mxj4ephw_zz8cf",
-          "name": "Nivel1",
-          "boxes": [
-            {
-              "id": "box_mxngn4sf_odvdy",
-              "code": "CAJA-1",
-              "name": "pulidora",
-              "components": []
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxngnamn_ytxdx",
-          "name": "Nivel 2",
-          "boxes": [
-            {
-              "id": "box_mxngox4m_hejw3",
-              "code": "CAJA-1",
-              "name": "pedazos de impresiones PLA",
-              "components": [
-                {
-                  "id": "cmp_mxngpatp_byrf5",
-                  "name": "Impresiones 3D varios",
-                  "qty": 1,
-                  "category": "Impresoras",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxngpmk5_377op",
-                  "name": "impresora de etiquetas",
-                  "qty": 1,
-                  "category": "Impresoras",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxngq45q_d9u00",
-                  "name": "Motor AC Banda",
-                  "qty": 1,
-                  "category": "motores",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "item_mxj4frb0_4l4yc",
-      "code": "MESA-2",
-      "name": "Mesa de Trabajo 2",
-      "type": "mesa",
-      "color": "slate",
-      "x": 940,
-      "y": 70,
-      "w": 130,
-      "h": 580,
-      "rotation": 0,
-      "notes": "Se encuentran las impresoras 3D",
-      "levels": []
-    },
-    {
-      "id": "item_mxj4gbwk_qj5i3",
-      "code": "MESA-3",
-      "name": "Mesa de Trabajo 3",
-      "type": "mesa",
-      "color": "amber",
-      "x": 460,
-      "y": 270,
-      "w": 80,
-      "h": 320,
-      "rotation": 0,
-      "notes": "",
-      "levels": []
-    },
-    {
-      "id": "item_mxj53ovb_3jgeb",
-      "code": "ARM-4",
-      "name": "Armario 4 de la mesa",
-      "type": "armario",
-      "color": "rose",
-      "x": 440,
-      "y": 120,
-      "w": 370,
-      "h": 50,
-      "rotation": 0,
-      "notes": "",
-      "levels": [
-        {
-          "id": "lvl_mxj53ovb_zzvfg",
-          "name": "cajon 1",
-          "boxes": [
-            {
-              "id": "box_mxj55v06_phlpb",
-              "code": "Cajon1_me_tra",
-              "name": "cubre cables",
-              "components": [
-                {
-                  "id": "cmp_mxj56x26_f6o3h",
-                  "name": "cubre cables plasticos",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "enrollable, y de carro"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxj550jz_u0u3n",
-          "name": "cajon 2",
-          "boxes": [
-            {
-              "id": "box_mxj58auu_5kxza",
-              "code": "Cajon 2",
-              "name": "Cables colores, termoencogible",
-              "components": [
-                {
-                  "id": "cmp_mxj5ahcd_7ueio",
-                  "name": "cable rojo",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "cables tableros de control"
-                },
-                {
-                  "id": "cmp_mxj5brle_qum98",
-                  "name": "cable azul",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "varios trozos"
-                },
-                {
-                  "id": "cmp_mxj5cbn3_kq0xb",
-                  "name": "cable amarillo",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "varios trozos"
-                },
-                {
-                  "id": "cmp_mxj5cmnz_ar6a7",
-                  "name": "cable verde",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "varios trozos"
-                },
-                {
-                  "id": "cmp_mxj5cwmg_f5k9e",
-                  "name": "cable naranja",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "varios trozos"
-                },
-                {
-                  "id": "cmp_mxj5db6g_qzqip",
-                  "name": "cable negro",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "varios trozos"
-                },
-                {
-                  "id": "cmp_mxj5e2e5_muvdi",
-                  "name": "termoencogible",
-                  "qty": 1,
-                  "category": "cables",
-                  "notes": "1.5 2"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lvl_mxj55967_qnr9w",
-          "name": "cajon 3",
-          "boxes": [
-            {
-              "id": "box_mxj5esqi_d5yw1",
-              "code": "cajon 3",
-              "name": "cautin cortafrios",
-              "components": [
-                {
-                  "id": "cmp_mxj5fbiq_y8rvo",
-                  "name": "cortafrios",
-                  "qty": 2,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj5fjhu_7htr2",
-                  "name": "cautin",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                },
-                {
-                  "id": "cmp_mxj5ft4i_q8avu",
-                  "name": "pelacables",
-                  "qty": 1,
-                  "category": "electronica",
-                  "notes": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ]
+"items": \[
+{
+"id": "item_est_a",
+"code": "EST-A",
+"name": "Estante Componentes SKL180",
+"type": "estante",
+"color": "slate",
+"x": 30,
+"y": 130,
+"w": 130,
+"h": 140,
+"rotation": 0,
+"notes": "Sensores actuadores controladores",
+"levels": \[
+{
+"id": "lvl_a1",
+"name": "Nivel 1 (Superior)",
+"boxes": \[
+{
+"id": "box_a1_1",
+"code": "A1-01",
+"name": "Acoples neumaticos",
+"components": \[
+{
+"id": "cmp_3",
+"name": "Acoples neumaticos",
+"qty": 100,
+"category": "Gripper",
+"notes": "mangueras, acoples mangueras, acople gripper"
+}
+\]
+},
+{
+"id": "box_a1_2",
+"code": "A1-02",
+"name": "GRIPPER",
+"components": \[
+{
+"id": "cmp_4",
+"name": "Gripper MHS4-16D",
+"qty": 7,
+"category": "Gripper",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj82au3_j0g4n",
+"code": "A1-03",
+"name": "Modulos",
+"components": \[
+{
+"id": "cmp_mxj84k1c_wd6ny",
+"name": "Regulador voltaje MT3608",
+"qty": 6,
+"category": "electronico SKL180",
+"notes": "VOLTAJE"
+},
+{
+"id": "cmp_mxj867fy_62ivy",
+"name": "Puente h L298N",
+"qty": 8,
+"category": "SKL 180",
+"notes": "SKL180"
+},
+{
+"id": "cmp_mxj86xjx_em6f3",
+"name": "SD CARD Modulo",
+"qty": 1,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj88a6k_u6a36",
+"name": "Modulo sensor vibracion",
+"qty": 2,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj88yms_jj76z",
+"name": "Sensor de Gases",
+"qty": 1,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj89vpu_zho9b",
+"name": "Touch Sensor",
+"qty": 1,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj8adsy_urpgc",
+"name": "Modulo USB 4 port",
+"qty": 1,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj8biia_izdwi",
+"name": "sensor temperatura gy-906",
+"qty": 2,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj8cf2w_rv3lx",
+"name": "modulo ethernet",
+"qty": 3,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj8csrk_8ljqj",
+"name": "modulo usb Host Shiel",
+"qty": 1,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj8dc1c_4ufrw",
+"name": "modulo bluetooth",
+"qty": 2,
+"category": "Modulos sin usar",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj8rrdh_9vl04",
+"code": "A1-04",
+"name": "Sensores",
+"components": \[
+{
+"id": "cmp_mxj8thn5_y0our",
+"name": "Sensor TCRT",
+"qty": 30,
+"category": "sensores",
+"notes": ""
+},
+{
+"id": "cmp_mxj941bb_tyv0i",
+"name": "sensor herradura",
+"qty": 22,
+"category": "sensores",
+"notes": "sensores herradura skl180"
+},
+{
+"id": "cmp_mxj953n9_udkdq",
+"name": "sensor herradura omron",
+"qty": 4,
+"category": "sensores",
+"notes": ""
+},
+{
+"id": "cmp_mxj95o3h_ksp1z",
+"name": "sensor laser omron",
+"qty": 4,
+"category": "sensores",
+"notes": "sensores BULL"
+},
+{
+"id": "cmp_mxj96g3y_ik8ii",
+"name": "sensor herradura sutago",
+"qty": 3,
+"category": "sensores",
+"notes": ""
+},
+{
+"id": "cmp_mxj97th1_xpxud",
+"name": "sensor sutago digital 3",
+"qty": 1,
+"category": "sensores",
+"notes": "sensor linea"
+},
+{
+"id": "cmp_mxj989mt_3j0ie",
+"name": "sensor sutago digital 6",
+"qty": 2,
+"category": "sensores",
+"notes": ""
+},
+{
+"id": "cmp_mxj99e2l_qdlhm",
+"name": "sensor sutago analogo",
+"qty": 3,
+"category": "sensores",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj9bjd1_riz66",
+"code": "A1-05",
+"name": "Motorreductor eje largo",
+"components": \[
+{
+"id": "cmp_mxj9c0h8_5njlj",
+"name": "Motorreductor eje largo",
+"qty": 10,
+"category": "motores",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj9e2po_u2n8w",
+"code": "A1-06",
+"name": "servos",
+"components": \[
+{
+"id": "cmp_mxj9ehpo_onuz0",
+"name": "Servomotor DS3218",
+"qty": 3,
+"category": "motores",
+"notes": ""
+},
+{
+"id": "cmp_mxj9eyf8_orkum",
+"name": "Servomotor mg996r",
+"qty": 1,
+"category": "motores",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj9fkbw_2lel3",
+"code": "A1-07",
+"name": "Reles",
+"components": \[
+{
+"id": "cmp_mxj9ia0k_ilm5g",
+"name": "modulo rele 1 canal",
+"qty": 10,
+"category": "Modulos sin usar",
+"notes": ""
+},
+{
+"id": "cmp_mxj9irqc_lj4ue",
+"name": "modulo rele 2 canales",
+"qty": 2,
+"category": "modulos",
+"notes": ""
+},
+{
+"id": "cmp_mxj9jalw_dpdw5",
+"name": "modulo rele 4 canales",
+"qty": 11,
+"category": "modulos",
+"notes": ""
+},
+{
+"id": "cmp_mxj9jqz8_05h6n",
+"name": "modulo rele 8 canales",
+"qty": 1,
+"category": "Modulos sin usar",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj9l6ys_wnblm",
+"code": "A1-07",
+"name": "cables conectores",
+"components": \[
+{
+"id": "cmp_mxj9lq6b_7m3ix",
+"name": "conectores jumper impresora interna",
+"qty": 3,
+"category": "cables",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj9ma6r_zuyca",
+"code": "A1-08",
+"name": "ESP32",
+"components": \[
+{
+"id": "cmp_mxj9mtab_fykka",
+"name": "ESP32S3",
+"qty": 6,
+"category": "controlador",
+"notes": ""
+},
+{
+"id": "cmp_mxj9ning_35z4t",
+"name": "PCB conectores ESP32S3",
+"qty": 5,
+"category": "controlador",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjb8z15_ccucc",
+"code": "A1-09",
+"name": "Motores nema 17",
+"components": \[
+{
+"id": "cmp_mxjb9m9s_bd4oz",
+"name": "Motores nema 17",
+"qty": 10,
+"category": "motores",
+"notes": "motores viejos"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_a2",
+"name": "Nivel 2 (Medio)",
+"boxes": \[
+{
+"id": "box_a2_1",
+"code": "A2-01",
+"name": "RS232",
+"components": \[
+{
+"id": "cmp_6",
+"name": "Modulo RS232",
+"qty": 2,
+"category": "modulos",
+"notes": "Surtido"
+},
+{
+"id": "cmp_7",
+"name": "Cable RS232",
+"qty": 2,
+"category": "cables",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjba75k_ixc9o",
+"code": "A2-03",
+"name": "Resistencias varias",
+"components": \[
+{
+"id": "cmp_mxjbal55_eirji",
+"name": "Resistencias varias",
+"qty": 1,
+"category": "resistencias",
+"notes": ""
+},
+{
+"id": "cmp_mxjbay80_wm3oz",
+"name": "Condensadores Diodos",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjbehsq_exlh2",
+"code": "A2-03",
+"name": "Borneras terminales 2 y 3 pines",
+"components": \[
+{
+"id": "cmp_mxjbf94a_j4gsj",
+"name": "Borneras terminales 2 pines",
+"qty": 10,
+"category": "PCBs",
+"notes": ""
+},
+{
+"id": "cmp_mxjbflpf_c86w7",
+"name": "Borneras terminales 3 pines",
+"qty": 10,
+"category": "PCBs",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxjbgc8i_michx",
+"name": "Nivel 3",
+"boxes": \[
+{
+"id": "box_mxjbgwmi_56gxy",
+"code": "A3-01",
+"name": "Motobombas",
+"components": \[
+{
+"id": "cmp_mxjbh876_3xbgi",
+"name": "Bomba aire",
+"qty": 8,
+"category": "Gripper",
+"notes": ""
+},
+{
+"id": "cmp_mxjbhtaa_uqslb",
+"name": "Electrovalvula 12v",
+"qty": 8,
+"category": "Gripper",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjbige3_s20q0",
+"code": "A3-02",
+"name": "Panel control pruebas",
+"components": \[
+{
+"id": "cmp_mxjbisr7_die7e",
+"name": "Tablero control pruebas",
+"qty": 1,
+"category": "pruebas",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxjbj3qz_6bnt2",
+"name": "Nivel 4",
+"boxes": \[
+{
+"id": "box_mxjbku2k_u61sw",
+"code": "A4-01",
+"name": "Impresoras T8",
+"components": \[
+{
+"id": "cmp_mxjc4w34_8mavs",
+"name": "Impresoras T8",
+"qty": 6,
+"category": "Impresoras",
+"notes": "Mayoria impresoras con defectos y viejas"
+}
+\]
+},
+{
+"id": "box_mxjc5lm6_pnp3r",
+"code": "A4-02",
+"name": "Drivers",
+"components": \[
+{
+"id": "cmp_mxjcbx7l_h0t9i",
+"name": "Driver TB6600",
+"qty": 9,
+"category": "motores",
+"notes": ""
+},
+{
+"id": "cmp_mxjcdeuk_x2tqp",
+"name": "Driver DM556",
+"qty": 3,
+"category": "motores",
+"notes": ""
+},
+{
+"id": "cmp_mxjce6xo_os6vo",
+"name": "Driver 2H45B",
+"qty": 2,
+"category": "motores",
+"notes": ""
+},
+{
+"id": "cmp_mxjcf1ar_ywij3",
+"name": "Driver HBS860H",
+"qty": 1,
+"category": "motores",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjcg8lm_gez4h",
+"code": "A4-03",
+"name": "Cable UTP",
+"components": \[
+{
+"id": "cmp_mxjcgmzu_isl2e",
+"name": "Cable UTP CatE5",
+"qty": 1,
+"category": "cables",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjci4a1_z3xbw",
+"code": "A4-04",
+"name": "Hub USB 3.0",
+"components": \[
+{
+"id": "cmp_mxjcijao_ebyky",
+"name": "Hub USB 3.0",
+"qty": 3,
+"category": "electronica",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjcj1ew_sqlkz",
+"code": "A4-05",
+"name": "Componentes impresora 3D",
+"components": \[
+{
+"id": "cmp_mxjck047_49djs",
+"name": "Componentes impresora 3D, bigtreech, extructores",
+"qty": 1,
+"category": "Impresoras",
+"notes": "varios"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxjckb0v_pku39",
+"name": "Nivel 5",
+"boxes": \[
+{
+"id": "box_mxjclt9a_m27ql",
+"code": "A5-01",
+"name": "Tuercas remache M3 M4 M5",
+"components": \[
+{
+"id": "cmp_mxjcm9ny_7jv82",
+"name": "Tuercas remache M3 M4 M5",
+"qty": 1,
+"category": "Tornillos",
+"notes": "Varias tuercas"
+}
+\]
+},
+{
+"id": "box_mxjcml5a_wu7wa",
+"code": "A5-02",
+"name": "Tuerca remache 1/4",
+"components": \[
+{
+"id": "cmp_mxjcmwnh_5dzba",
+"name": "Tuerca remache 1/4",
+"qty": 1,
+"category": "Tornillos",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjcow6s_gsf3i",
+"code": "A5-03",
+"name": "Tuercas hexagonales",
+"components": \[
+{
+"id": "cmp_mxjcp6lw_izvi7",
+"name": "Tuercas hexagonales",
+"qty": 1,
+"category": "Tornillos",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjcpjy4_0asu7",
+"code": "A5-04",
+"name": "Escuadras",
+"components": \[
+{
+"id": "cmp_mxjcr1kb_nlsbx",
+"name": "Escuadras para perfiles",
+"qty": 30,
+"category": "mecanico banda",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjcri2z_t2bs0",
+"code": "A5-05",
+"name": "Rodamientos y ejes",
+"components": \[
+{
+"id": "cmp_mxjcrt6i_ryq3f",
+"name": "Rodamientos y ejes",
+"qty": 1,
+"category": "Mecanico",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxjcsgxn_nbb2r",
+"code": "A5-06",
+"name": "Soportes de caucho, patas",
+"components": \[
+{
+"id": "cmp_mxjcstn8_9ouwm",
+"name": "Soportes de caucho, patas",
+"qty": 50,
+"category": "Mecanico",
+"notes": ""
+}
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_est_b",
+"code": "EST-B",
+"name": "Estante Tornillos y comp. Banda",
+"type": "estante",
+"color": "slate",
+"x": 30,
+"y": 30,
+"w": 380,
+"h": 90,
+"rotation": 0,
+"notes": "Estante Tornillos y comp. Banda",
+"levels": \[
+{
+"id": "lvl_b1",
+"name": "Nivel 1 (Placas)",
+"boxes": \[
+{
+"id": "box_b1_1",
+"code": "B1-01",
+"name": "Nivel 1 caja 1",
+"components": \[
+{
+"id": "cmp_8",
+"name": "Retornos PLA STM",
+"qty": 6,
+"category": "STM",
+"notes": "Retornos"
+}
+\]
+},
+{
+"id": "box_mxj6mo9y_uw5cb",
+"code": "B1-02",
+"name": "Pedazos Cadena STM",
+"components": \[\]
+},
+{
+"id": "box_mxj6nmyk_7tw0o",
+"code": "B1-03",
+"name": "Cables Video HDMI, VGA",
+"components": \[
+{
+"id": "cmp_mxj6nyuc_gcbyz",
+"name": "Cables Video HDMI, VGA",
+"qty": 1,
+"category": "cables",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj6ojo2_0x9rk",
+"code": "B1-04",
+"name": "Rollos termicos",
+"components": \[
+{
+"id": "cmp_mxj6oxmr_dbhlp",
+"name": "Rollos termicos",
+"qty": 1,
+"category": "Impresoras",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_b2",
+"name": "Nivel 2",
+"boxes": \[
+{
+"id": "box_b2_1",
+"code": "B2-01",
+"name": "PCBs",
+"components": \[
+{
+"id": "cmp_11",
+"name": "PCB Corriente - voltaje",
+"qty": 22,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_12",
+"name": "PCB sensores",
+"qty": 35,
+"category": "SKL 180",
+"notes": ""
+},
+{
+"id": "cmp_13",
+"name": "PCB estacion arduino",
+"qty": 18,
+"category": "SITM",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj6uzej_xabv3",
+"code": "B2-02",
+"name": "Regletas plasticas",
+"components": \[
+{
+"id": "cmp_mxj6vckh_l6fwo",
+"name": "Protoboard",
+"qty": 2,
+"category": "electronica",
+"notes": "pruebas"
+},
+{
+"id": "cmp_mxj6vp95_vec5q",
+"name": "Regletas plasticas",
+"qty": 2,
+"category": "electronica",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj6x48w_2t4ne",
+"code": "B2-03",
+"name": "Cables usb-a a usb-mini",
+"components": \[
+{
+"id": "cmp_mxj6xils_k1b37",
+"name": "Cables usb-a a usb-mini",
+"qty": 10,
+"category": "cables",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj6yj3b_eb6av",
+"code": "B2-04",
+"name": "Componentes brazo Dobot magician",
+"components": \[
+{
+"id": "cmp_mxj6yyxb_kpy1a",
+"name": "Componentes brazo Dobot magician",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxj6z55j_0qtht",
+"name": "Nivel 3",
+"boxes": \[
+{
+"id": "box_mxj7656h_11uey",
+"code": "B3-01",
+"name": "Caja tornillos",
+"components": \[
+{
+"id": "cmp_mxj76kg9_10gq6",
+"name": "Tornillos",
+"qty": 1,
+"category": "Tornillos",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj784yo_xigwh",
+"code": "B3-02",
+"name": "Nema 34",
+"components": \[
+{
+"id": "cmp_mxj78ksh_uya57",
+"name": "Nema 34",
+"qty": 1,
+"category": "motores",
+"notes": "Motor banda"
+}
+\]
+},
+{
+"id": "box_mxj79f2n_oyr18",
+"code": "B3-03",
+"name": "Cable \_USB-a a USB mini",
+"components": \[
+{
+"id": "cmp_mxj7a2ou_h7ppl",
+"name": "cable USB-a a USB mini",
+"qty": 10,
+"category": "cables",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj7akd3_9y6gr",
+"code": "B3-04",
+"name": "Riel DIN",
+"components": \[
+{
+"id": "cmp_mxj7b69y_mwnvr",
+"name": "Riel DIN",
+"qty": 2,
+"category": "STM",
+"notes": "Riel para banda o tableros de control"
+}
+\]
+},
+{
+"id": "box_mxj7bin3_6j64q",
+"code": "B3-05",
+"name": "Breakers",
+"components": \[
+{
+"id": "cmp_mxj7bufy_hlxwv",
+"name": "Breakers",
+"qty": 1,
+"category": "STM",
+"notes": "Breakers"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxj7c0tq_f74wn",
+"name": "Nivel 4",
+"boxes": \[
+{
+"id": "box_mxj7chjx_3wm2i",
+"code": "B4-01",
+"name": "Tornillos y tuercas",
+"components": \[\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_gab_1",
+"code": "GAB-1",
+"name": "Gabinete azul de skl 180 y banda STM",
+"type": "gabinete",
+"color": "sky",
+"x": 500,
+"y": 170,
+"w": 250,
+"h": 70,
+"rotation": 0,
+"notes": "partes electronicas y mecanicas SKL180",
+"levels": \[
+{
+"id": "lvl_g1",
+"name": "nivel 1 gabinete",
+"boxes": \[
+{
+"id": "box_g1_1",
+"code": "G1-01",
+"name": "Bisagras 40*40",
+"components": \[
+{
+"id": "cmp_mxj5llfr_qetpr",
+"name": "Bisagras 40*40",
+"qty": 10,
+"category": "mecanico SKL180",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj5jzd4_ti02p",
+"code": "G1-02",
+"name": "Cables USB impresora T8",
+"components": \[
+{
+"id": "cmp_mxj5mspy_06gtg",
+"name": "Cables USB impresora T8",
+"qty": 15,
+"category": "cables",
+"notes": "Cable ponchado y sin ponchar"
+}
+\]
+},
+{
+"id": "box_mxj5ngye_o1j12",
+"code": "G1-03",
+"name": "Correas dentadas",
+"components": \[
+{
+"id": "cmp_mxj5nzty_86q4t",
+"name": "correas dentadaas",
+"qty": 1,
+"category": "mecanico SKL180",
+"notes": "varias correas"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_g2",
+"name": "nivel 2 gabinete",
+"boxes": \[
+{
+"id": "box_g2_1",
+"code": "G2-01",
+"name": "Fusibles",
+"components": \[
+{
+"id": "cmp_16",
+"name": "Fusibles 3A",
+"qty": 10,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_17",
+"name": "Fusibles 10A",
+"qty": 30,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_mxj5qf1p_x3o7d",
+"name": "Fusibles 1A",
+"qty": 12,
+"category": "electronica",
+"notes": "varios"
+}
+\]
+},
+{
+"id": "box_mxj5olba_4ppgz",
+"code": "G2-02",
+"name": "Cadena plastica porta cables",
+"components": \[
+{
+"id": "cmp_mxj5rn05_7kkq0",
+"name": "cadena 7*7",
+"qty": 1,
+"category": "mecanico SKL180",
+"notes": "varios trozos"
+},
+{
+"id": "cmp_mxj5s34l_g2ze8",
+"name": "cadena 10*10",
+"qty": 1,
+"category": "mecanico SKL180",
+"notes": "varios trozos"
+}
+\]
+},
+{
+"id": "box_mxj5sj2t_e1art",
+"code": "G2-03",
+"name": "Power Swich",
+"components": \[
+{
+"id": "cmp_mxj5t0f1_l1tug",
+"name": "Power Swich",
+"qty": 7,
+"category": "electronica",
+"notes": "entrada voltaje con interruptor"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxj5task_2axjh",
+"name": "Nivel 3 gabinete",
+"boxes": \[
+{
+"id": "box_mxj5u9uk_yfvfc",
+"code": "G3-01",
+"name": "Cables para arduino",
+"components": \[
+{
+"id": "cmp_mxj5urz8_playh",
+"name": "cables cortos y largos arduino",
+"qty": 10,
+"category": "electronica",
+"notes": "varios"
+}
+\]
+},
+{
+"id": "box_mxj5v7bw_p41jz",
+"code": "G3-02",
+"name": "lectores",
+"components": \[
+{
+"id": "cmp_mxj5vsfg_vr2bu",
+"name": "Lectores codigos de barras",
+"qty": 5,
+"category": "electronica",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj5wi3w_bam40",
+"code": "G3-03",
+"name": "Conectores ponchados",
+"components": \[
+{
+"id": "cmp_mxj5x22b_ctib4",
+"name": "Conectores para ponchar 2-3 pines",
+"qty": 10,
+"category": "electronica",
+"notes": "varios"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxj5xau3_q5xaf",
+"name": "Nivel 4 gabinete",
+"boxes": \[
+{
+"id": "box_mxj5xkyz_rmtfl",
+"code": "G4-01",
+"name": "Motores nema",
+"components": \[
+{
+"id": "cmp_mxj5y4yb_005a5",
+"name": "motor nema 24",
+"qty": 4,
+"category": "motores",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj5ypbn_11la9",
+"code": "G4-02",
+"name": "Cables USB, macho macho",
+"components": \[
+{
+"id": "cmp_mxj5z90r_6yz9e",
+"name": "cable USB macho macho",
+"qty": 8,
+"category": "cables",
+"notes": ""
+}
+\]
+},
+{
+"id": "box_mxj5zqar_xoyje",
+"code": "G4-03",
+"name": "Boton Stop, Selector",
+"components": \[
+{
+"id": "cmp_mxj608kj_2xhcs",
+"name": "Boton STOP NO, NC",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_mxj60jm3_zffob",
+"name": "Selector 2P NO, NC",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+}
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_mesa_1",
+"code": "MESA-1",
+"name": "Mesa Central de Pruebas y Soldadura",
+"type": "mesa",
+"color": "rose",
+"x": 430,
+"y": 40,
+"w": 390,
+"h": 90,
+"rotation": 0,
+"notes": "Cuenta con 2 fuentes reguladas DC, osciloscopio de 100MHz y tapete antiestático.",
+"levels": \[\]
+},
+{
+"id": "item_ref_1",
+"code": "ACCESO",
+"name": "Puerta Principal",
+"type": "referencia",
+"color": "slate",
+"x": 420,
+"y": 670,
+"w": 160,
+"h": 44,
+"rotation": 0,
+"notes": "Entrada al laboratorio de electrónica.",
+"levels": \[\]
+},
+{
+"id": "item_mxj4dmee_uwrvb",
+"code": "ARM-1",
+"name": "Armario 1",
+"type": "armario",
+"color": "rose",
+"x": 30,
+"y": 290,
+"w": 120,
+"h": 130,
+"rotation": 0,
+"notes": "",
+"levels": \[
+{
+"id": "lvl_mxj4dmee_aqdvp",
+"name": "Repisa 1",
+"boxes": \[
+{
+"id": "box_mxna2spv_zzzfw",
+"code": "Cajon 1",
+"name": "Caja herramientas",
+"components": \[
+{
+"id": "cmp_mxna3asr_aekgs",
+"name": "martillos",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxna3vz3_tkhhm",
+"name": "destornilladores",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxnb0gv8_hlvwz",
+"name": "Cintas",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxndrmnp_lw1sd",
+"name": "cortafrios",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxndt6yz_qv1fe",
+"name": "limpiador",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxndtnj6_b0l5d",
+"name": "llaves bristol",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxndxln1_a294i",
+"name": "remachadora",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxndyb1r_aqpjw",
+"name": "metro",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxna1m4a_hp7kj",
+"name": "cajon 1",
+"boxes": \[
+{
+"id": "box_mxndzcmc_keehj",
+"code": "CAJON 1",
+"name": "A1",
+"components": \[
+{
+"id": "cmp_mxne0puo_jdgom",
+"name": "Rodamientos y ejes",
+"qty": 1,
+"category": "Mecanico",
+"notes": ""
+},
+{
+"id": "cmp_mxne11a8_qnksd",
+"name": "martillos",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxne2d6h_9x5z6",
+"name": "pinzas de presión",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxne3bcm_gqsfd",
+"name": "EJES",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxne4o0d_ou3a5",
+"name": "Pinza para anillos seeger",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxne502t_9uket",
+"name": "hombre solo",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxna1ph0_8d7uf",
+"name": "cajon 2",
+"boxes": \[
+{
+"id": "box_mxne5yit_peadl",
+"code": "CAJON-2",
+"name": "cajon 2",
+"components": \[
+{
+"id": "cmp_mxnebcur_6aq7q",
+"name": "impresoras internas",
+"qty": 1,
+"category": "electronico SKL180",
+"notes": ""
+},
+{
+"id": "cmp_mxnec0a2_pzx7g",
+"name": "lijas",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxnf9365_73yxh",
+"name": "partes de motortol",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxnf9e7x_x1s06",
+"name": "trapos",
+"qty": 1,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxnf9v5x_b2o4d",
+"name": "manguera minibanda",
+"qty": 1,
+"category": "Mecanico Estacion",
+"notes": ""
+}
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_mxj4dwdg_0jjck",
+"code": "ARM-2",
+"name": "Armario 2",
+"type": "armario",
+"color": "slate",
+"x": 30,
+"y": 430,
+"w": 120,
+"h": 130,
+"rotation": 0,
+"notes": "",
+"levels": \[
+{
+"id": "lvl_mxj4dwdg_wuozf",
+"name": "Repisa 1",
+"boxes": \[
+{
+"id": "box_mxnfilo2_q4bci",
+"code": "CAJA-1",
+"name": "PLA",
+"components": \[
+{
+"id": "cmp_mxnfj33t_kitkl",
+"name": "PLA",
+"qty": 2,
+"category": "Impresoras",
+"notes": "rollos pla"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxnfn27s_pqikg",
+"name": "Nivel 2",
+"boxes": \[
+{
+"id": "box_mxnfn6ls_enle8",
+"code": "CAJA-2",
+"name": "Tubos",
+"components": \[
+{
+"id": "cmp_mxnfnmnc_2skk0",
+"name": "Tubos de muestra de sangre",
+"qty": 1,
+"category": "tubos",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxnfnr80_7ouni",
+"name": "Nivel 3",
+"boxes": \[
+{
+"id": "box_mxnfrrgo_ycx0t",
+"code": "CAJA-3",
+"name": "Nivel 3",
+"components": \[
+{
+"id": "cmp_mxnftb00_xx8oz",
+"name": "Taladros",
+"qty": 3,
+"category": "herramientas",
+"notes": ""
+},
+{
+"id": "cmp_mxng5ryn_xqzn9",
+"name": "extenciones, multitomas",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_mxng6hnp_kq9km",
+"name": "fuente regulable 9v",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxnfnsyh_1rmgr",
+"name": "Nivel 4",
+"boxes": \[
+{
+"id": "box_mxng717f_x4zut",
+"code": "CAJA-4",
+"name": "cargadores",
+"components": \[
+{
+"id": "cmp_mxng8fy6_cdda0",
+"name": "Fuente 12v",
+"qty": 4,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_mxng8rdh_eg6lg",
+"name": "Fuente 20-24v",
+"qty": 10,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_mxng9g7d_na6j0",
+"name": "cables de cargadores",
+"qty": 9,
+"category": "electronica",
+"notes": ""
+}
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_mxj4ephw_8pll9",
+"code": "ARM-3",
+"name": "Armario 3",
+"type": "armario",
+"color": "slate",
+"x": 30,
+"y": 570,
+"w": 120,
+"h": 100,
+"rotation": 0,
+"notes": "",
+"levels": \[
+{
+"id": "lvl_mxj4ephw_zz8cf",
+"name": "Nivel1",
+"boxes": \[
+{
+"id": "box_mxngn4sf_odvdy",
+"code": "CAJA-1",
+"name": "pulidora",
+"components": \[\]
+}
+\]
+},
+{
+"id": "lvl_mxngnamn_ytxdx",
+"name": "Nivel 2",
+"boxes": \[
+{
+"id": "box_mxngox4m_hejw3",
+"code": "CAJA-1",
+"name": "pedazos de impresiones PLA",
+"components": \[
+{
+"id": "cmp_mxngpatp_byrf5",
+"name": "Impresiones 3D varios",
+"qty": 1,
+"category": "Impresoras",
+"notes": ""
+},
+{
+"id": "cmp_mxngpmk5_377op",
+"name": "impresora de etiquetas",
+"qty": 1,
+"category": "Impresoras",
+"notes": ""
+},
+{
+"id": "cmp_mxngq45q_d9u00",
+"name": "Motor AC Banda",
+"qty": 1,
+"category": "motores",
+"notes": ""
+}
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_mxj4frb0_4l4yc",
+"code": "MESA-2",
+"name": "Mesa de Trabajo 2",
+"type": "mesa",
+"color": "slate",
+"x": 940,
+"y": 70,
+"w": 130,
+"h": 580,
+"rotation": 0,
+"notes": "Se encuentran las impresoras 3D",
+"levels": \[\]
+},
+{
+"id": "item_mxj4gbwk_qj5i3",
+"code": "MESA-3",
+"name": "Mesa de Trabajo 3",
+"type": "mesa",
+"color": "amber",
+"x": 460,
+"y": 270,
+"w": 80,
+"h": 320,
+"rotation": 0,
+"notes": "",
+"levels": \[\]
+},
+{
+"id": "item_mxj53ovb_3jgeb",
+"code": "ARM-4",
+"name": "Armario 4 de la mesa",
+"type": "armario",
+"color": "rose",
+"x": 440,
+"y": 120,
+"w": 370,
+"h": 50,
+"rotation": 0,
+"notes": "",
+"levels": \[
+{
+"id": "lvl_mxj53ovb_zzvfg",
+"name": "cajon 1",
+"boxes": \[
+{
+"id": "box_mxj55v06_phlpb",
+"code": "Cajon1_me_tra",
+"name": "cubre cables",
+"components": \[
+{
+"id": "cmp_mxj56x26_f6o3h",
+"name": "cubre cables plasticos",
+"qty": 1,
+"category": "cables",
+"notes": "enrollable, y de carro"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxj550jz_u0u3n",
+"name": "cajon 2",
+"boxes": \[
+{
+"id": "box_mxj58auu_5kxza",
+"code": "Cajon 2",
+"name": "Cables colores, termoencogible",
+"components": \[
+{
+"id": "cmp_mxj5ahcd_7ueio",
+"name": "cable rojo",
+"qty": 1,
+"category": "cables",
+"notes": "cables tableros de control"
+},
+{
+"id": "cmp_mxj5brle_qum98",
+"name": "cable azul",
+"qty": 1,
+"category": "cables",
+"notes": "varios trozos"
+},
+{
+"id": "cmp_mxj5cbn3_kq0xb",
+"name": "cable amarillo",
+"qty": 1,
+"category": "cables",
+"notes": "varios trozos"
+},
+{
+"id": "cmp_mxj5cmnz_ar6a7",
+"name": "cable verde",
+"qty": 1,
+"category": "cables",
+"notes": "varios trozos"
+},
+{
+"id": "cmp_mxj5cwmg_f5k9e",
+"name": "cable naranja",
+"qty": 1,
+"category": "cables",
+"notes": "varios trozos"
+},
+{
+"id": "cmp_mxj5db6g_qzqip",
+"name": "cable negro",
+"qty": 1,
+"category": "cables",
+"notes": "varios trozos"
+},
+{
+"id": "cmp_mxj5e2e5_muvdi",
+"name": "termoencogible",
+"qty": 1,
+"category": "cables",
+"notes": "1.5 2"
+}
+\]
+}
+\]
+},
+{
+"id": "lvl_mxj55967_qnr9w",
+"name": "cajon 3",
+"boxes": \[
+{
+"id": "box_mxj5esqi_d5yw1",
+"code": "cajon 3",
+"name": "cautin cortafrios",
+"components": \[
+{
+"id": "cmp_mxj5fbiq_y8rvo",
+"name": "cortafrios",
+"qty": 2,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_mxj5fjhu_7htr2",
+"name": "cautin",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+},
+{
+"id": "cmp_mxj5ft4i_q8avu",
+"name": "pelacables",
+"qty": 1,
+"category": "electronica",
+"notes": ""
+}
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_caja_carton_1",
+"code": "CAJA-1",
+"name": "Caja 1",
+"type": "caja",
+"color": "orange",
+"x": 600,
+"y": 290,
+"w": 120,
+"h": 64,
+"rotation": 0,
+"notes": "Caja de cartón — componentes de poco uso",
+"levels": \[
+{
+"id": "lvl_caja_carton_1",
+"name": "Interior",
+"boxes": \[
+{
+"id": "box_caja_carton_1",
+"code": "CAJA-1",
+"name": "Caja 1",
+"components": \[
+{ "id": "cmp_c1_01", "name": "baterias recargables grandes", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1_02", "name": "PCB blanca CLTECH", "qty": 10, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_03", "name": "11-ASC712", "qty": 2, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_04", "name": "Lectores grandes de mano", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1_05", "name": "Cargadores destapados", "qty": 8, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_06", "name": "Sensor IR Cltech", "qty": 10, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_07", "name": "Sensor Sutago IR", "qty": 20, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_08", "name": "Arduinos malos", "qty": 10, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_09", "name": "Multitoma 3p enchufable", "qty": 10, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1_10", "name": "Solenoides grandes", "qty": 53, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1_11", "name": "CDs", "qty": 10, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1_12", "name": "Fin carrera mecanico con tarjeta", "qty": 33, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_13", "name": "Tarjeta ATX 24 pin", "qty": 12, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_14", "name": "PCBs usadas varias", "qty": 14, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_15", "name": "Cable retractil telefono", "qty": 5, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1_16", "name": "Laser", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_17", "name": "cables banner 2mt", "qty": 3, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1_18", "name": "Motorreductores pequeños", "qty": 12, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_19", "name": "Soportes PDA", "qty": 2, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_20", "name": "Sensor SN04", "qty": 8, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_21", "name": "Sensor mth15", "qty": 4, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_22", "name": "Sensor m30", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_23", "name": "Tarjeta X170 analogico digital", "qty": 9, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_24", "name": "Sensor Humedad", "qty": 4, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_25", "name": "Sensor temperatura", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1_26", "name": "Servomotor pequeño Mg", "qty": 50, "category": "Electrónico", "notes": "" }
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_caja_carton_2",
+"code": "CAJA-2",
+"name": "Caja 2",
+"type": "caja",
+"color": "orange",
+"x": 740,
+"y": 290,
+"w": 120,
+"h": 64,
+"rotation": 0,
+"notes": "Caja de cartón — componentes de poco uso",
+"levels": \[
+{
+"id": "lvl_caja_carton_2",
+"name": "Interior",
+"boxes": \[
+{
+"id": "box_caja_carton_2",
+"code": "CAJA-2",
+"name": "Caja 2",
+"components": \[
+{ "id": "cmp_c2_01", "name": "Tarjeta distribucion roja CLTECH", "qty": 40, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_02", "name": "Servomotor mg996r", "qty": 20, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_03", "name": "Electrovalvulas ajkf12a0510", "qty": 20, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_04", "name": "Electrovalvulas f12a0506", "qty": 20, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_05", "name": "griper 2 uñas variado", "qty": 15, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_06", "name": "PCB estacion (arduino mega)", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_07", "name": "Puntas cautin Truper", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_08", "name": "Terminales borneras (regletas)", "qty": 10, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2_09", "name": "Lectores poco uso de barras", "qty": 20, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2_10", "name": "Cables con terminales cortos", "qty": 1, "category": "Misceláneo", "notes": "Varios" },
+{ "id": "cmp_c2_11", "name": "PCBs usadas", "qty": 15, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2_12", "name": "Tarjetas dañadas impresora", "qty": 4, "category": "Misceláneo", "notes": "" }
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_caja_carton_1g",
+"code": "CAJA-1G",
+"name": "Caja 1 Grande",
+"type": "caja",
+"color": "orange",
+"x": 600,
+"y": 370,
+"w": 130,
+"h": 70,
+"rotation": 0,
+"notes": "Caja de cartón grande — componentes de poco uso",
+"levels": \[
+{
+"id": "lvl_caja_carton_1g",
+"name": "Interior",
+"boxes": \[
+{
+"id": "box_caja_carton_1g",
+"code": "CAJA-1G",
+"name": "Caja 1 Grande",
+"components": \[
+{ "id": "cmp_c1g_01", "name": "Impresoras 8T dañadas", "qty": 15, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1g_02", "name": "Telefono fijo", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1g_03", "name": "cables de telefono", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1g_04", "name": "Fuentes EVE 400w", "qty": 3, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1g_05", "name": "USB-Host", "qty": 8, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c1g_06", "name": "Tarjetas Drivers SKL180", "qty": 5, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1g_07", "name": "Fuentes unitec 750w modelo viejo", "qty": 4, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1g_08", "name": "Fuentes industrial12v 20-30a", "qty": 3, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c1g_09", "name": "Motores Nema viejos, no uso", "qty": 1, "category": "Electrónico", "notes": "Varios" }
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_caja_carton_2g",
+"code": "CAJA-2G",
+"name": "Caja 2 Grande",
+"type": "caja",
+"color": "orange",
+"x": 750,
+"y": 370,
+"w": 130,
+"h": 70,
+"rotation": 0,
+"notes": "Caja de cartón grande — componentes de poco uso",
+"levels": \[
+{
+"id": "lvl_caja_carton_2g",
+"name": "Interior",
+"boxes": \[
+{
+"id": "box_caja_carton_2g",
+"code": "CAJA-2G",
+"name": "Caja 2 Grande",
+"components": \[
+{ "id": "cmp_c2g_01", "name": "Impresora portatil rego", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_02", "name": "soportes pantalla", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_03", "name": "Objetos de PC(mouse, cables)", "qty": 1, "category": "Misceláneo", "notes": "Varios" },
+{ "id": "cmp_c2g_04", "name": "Alarm Suply", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_05", "name": "Cable plano 26 P.", "qty": 5, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2g_06", "name": "Huellero digital", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_07", "name": "Drivers pequeños dañados", "qty": 1, "category": "Electrónico", "notes": "Varios" },
+{ "id": "cmp_c2g_08", "name": "Tarjeta arduino impresora", "qty": 6, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2g_09", "name": "Tarjeta con pantalla BUL", "qty": 2, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2g_10", "name": "Cable retractil", "qty": 8, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2g_11", "name": "Cable VGA hembra a datos", "qty": 3, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2g_12", "name": "Repetidor wifi TP-Link", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_13", "name": "Camara pequeña", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_14", "name": "Lector omni-352-RB1", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_15", "name": "Conectores aereos", "qty": 5, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2g_16", "name": "Lectores Nano", "qty": 2, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_17", "name": "Antena TDT", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_18", "name": "Botonera controll 2 botones 1 piloto", "qty": 2, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c2g_19", "name": "Termometro", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_20", "name": "Stickers viejos Cltech", "qty": 1, "category": "Misceláneo", "notes": "Varios" },
+{ "id": "cmp_c2g_21", "name": "Plancha", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c2g_22", "name": "Manguera agua", "qty": 1, "category": "Misceláneo", "notes": "" }
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_caja_carton_3g",
+"code": "CAJA-3G",
+"name": "Caja 3 Grande",
+"type": "caja",
+"color": "orange",
+"x": 600,
+"y": 460,
+"w": 130,
+"h": 70,
+"rotation": 0,
+"notes": "Caja de cartón grande — componentes de poco uso",
+"levels": \[
+{
+"id": "lvl_caja_carton_3g",
+"name": "Interior",
+"boxes": \[
+{
+"id": "box_caja_carton_3g",
+"code": "CAJA-3G",
+"name": "Caja 3 Grande",
+"components": \[
+{ "id": "cmp_c3g_01", "name": "Tornillos hexagonales varios", "qty": 1, "category": "Mecánico", "notes": "Varios" },
+{ "id": "cmp_c3g_02", "name": "Tornillos de estrella varios", "qty": 1, "category": "Mecánico", "notes": "Varios" },
+{ "id": "cmp_c3g_03", "name": "Brocas grandes", "qty": 1, "category": "Mecánico", "notes": "Varios" },
+{ "id": "cmp_c3g_04", "name": "Termometro UT305", "qty": 1, "category": "Misceláneo", "notes": "" },
+{ "id": "cmp_c3g_05", "name": "Bateria 24v", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c3g_06", "name": "LLaves", "qty": 1, "category": "Misceláneo", "notes": "" }
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_caja_carton_4g",
+"code": "CAJA-4G",
+"name": "Caja 4 Grande",
+"type": "caja",
+"color": "orange",
+"x": 750,
+"y": 460,
+"w": 130,
+"h": 70,
+"rotation": 0,
+"notes": "Caja de cartón grande — componentes de poco uso",
+"levels": \[
+{
+"id": "lvl_caja_carton_4g",
+"name": "Interior",
+"boxes": \[
+{
+"id": "box_caja_carton_4g",
+"code": "CAJA-4G",
+"name": "Caja 4 Grande",
+"components": \[
+{ "id": "cmp_c4g_01", "name": "Cable multihilo", "qty": 5, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c4g_02", "name": "Impresoras dañadas", "qty": 4, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c4g_03", "name": "Marcadores amarillos multiconductor", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_c4g_04", "name": "Soportes metal", "qty": 1, "category": "Misceláneo", "notes": "Varios" }
+\]
+}
+\]
+}
+\]
+},
+{
+"id": "item_caja_negra_g",
+"code": "CAJA-NG",
+"name": "Caja negra Grande",
+"type": "caja",
+"color": "slate",
+"x": 600,
+"y": 550,
+"w": 140,
+"h": 70,
+"rotation": 0,
+"notes": "Caja negra grande — componentes de poco uso",
+"levels": \[
+{
+"id": "lvl_caja_negra_g",
+"name": "Interior",
+"boxes": \[
+{
+"id": "box_caja_negra_g",
+"code": "CAJA-NG",
+"name": "Caja negra Grande",
+"components": \[
+{ "id": "cmp_cng_01", "name": "Motores medianos, pequeños AC", "qty": 6, "category": "Mecánico", "notes": "" },
+{ "id": "cmp_cng_02", "name": "Logos Viejos 180", "qty": 1, "category": "Mecánico", "notes": "Varios" },
+{ "id": "cmp_cng_03", "name": "Conversores CDs", "qty": 1, "category": "Mecánico", "notes": "Varios" },
+{ "id": "cmp_cng_04", "name": "Separadores", "qty": 1, "category": "Misceláneo", "notes": "Varios" },
+{ "id": "cmp_cng_05", "name": "Bateria 24v", "qty": 1, "category": "Electrónico", "notes": "" },
+{ "id": "cmp_cng_06", "name": "Folletos CLtech", "qty": 1, "category": "Misceláneo", "notes": "Varios" },
+{ "id": "cmp_cng_07", "name": "LLaves", "qty": 1, "category": "Misceláneo", "notes": "Varios" }
+\]
+}
+\]
+}
+\]
+}
+\]
 }
