@@ -212,6 +212,9 @@
         <button onclick="addNewItem('armario')" class="px-2.5 py-1.5 rounded-xl bg-violet-50 text-violet-700 hover:bg-violet-100 text-xs font-semibold flex items-center gap-1.5 transition">
           <span class="w-2.5 h-2.5 rounded-sm bg-violet-500"></span> Armario
         </button>
+        <button onclick="addNewItem('caja')" class="px-2.5 py-1.5 rounded-xl bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span> Caja
+        </button>
         <button onclick="addNewItem('mesa')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 text-xs font-semibold flex items-center gap-1.5 transition">
           <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Mesa
         </button>
@@ -311,6 +314,7 @@
       indigo:  { bg: 'bg-indigo-50',  border: 'border-indigo-400',  text: 'text-indigo-900',  badge: 'bg-indigo-600 text-white',  dot: 'bg-indigo-500'  },
       emerald: { bg: 'bg-emerald-50', border: 'border-emerald-400', text: 'text-emerald-900', badge: 'bg-emerald-600 text-white', dot: 'bg-emerald-500' },
       violet:  { bg: 'bg-violet-50',  border: 'border-violet-400',  text: 'text-violet-900',  badge: 'bg-violet-600 text-white',  dot: 'bg-violet-500'  },
+      orange:  { bg: 'bg-orange-50',  border: 'border-orange-400',  text: 'text-orange-900',  badge: 'bg-orange-600 text-white',  dot: 'bg-orange-500'  },
       amber:   { bg: 'bg-amber-50',   border: 'border-amber-400',   text: 'text-amber-900',   badge: 'bg-amber-500 text-white',   dot: 'bg-amber-500'   },
       sky:     { bg: 'bg-sky-50',     border: 'border-sky-400',     text: 'text-sky-900',     badge: 'bg-sky-600 text-white',     dot: 'bg-sky-500'     },
       rose:    { bg: 'bg-rose-50',    border: 'border-rose-400',    text: 'text-rose-900',    badge: 'bg-rose-600 text-white',    dot: 'bg-rose-500'    },
@@ -595,7 +599,7 @@
     // 4. UTILIDADES DE INVENTARIO
     // =========================================================================
     function isStorageItem(item) {
-      return item && (item.type === 'estante' || item.type === 'gabinete' || item.type === 'armario');
+      return item && (item.type === 'estante' || item.type === 'gabinete' || item.type === 'armario' || item.type === 'caja');
     }
 
     function getItemStats(item) {
@@ -664,16 +668,18 @@
         const isSelected = state.selectedItemId === item.id;
         const isMatch = state.matchingItemIds.has(item.id);
         const stats = getItemStats(item);
+        const isBoxItem = item.type === 'caja';
 
         const el = document.createElement('div');
         el.dataset.id = item.id;
         el.className = [
           'absolute rounded-xl border-2 transition-shadow flex flex-col justify-between p-2 overflow-hidden',
+          isBoxItem ? 'border-dashed' : '',
           style.bg,
           style.border,
           style.text,
           state.mode === 'edit' ? 'cursor-move' : 'cursor-pointer hover:shadow-md',
-          isSelected ? 'ring-2 ring-indigo-600 ring-offset-2 shadow-lg z-20' : 'shadow-sm z-10',
+          isSelected ? 'ring-2 ring-indigo-600 ring-offset-2 shadow-lg z-30' : (isBoxItem ? 'shadow-md z-20' : 'shadow-sm z-10'),
           isMatch ? 'search-match-pulse' : ''
         ].join(' ');
 
@@ -691,25 +697,31 @@
           iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>`;
         } else if (item.type === 'gabinete' || item.type === 'armario') {
           iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>`;
+        } else if (item.type === 'caja') {
+          iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`;
         } else if (item.type === 'mesa') {
           iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m14-8v8"/></svg>`;
         } else {
           iconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>`;
         }
 
-        const footerHtml = isStorageItem(item) && item.h >= 64
-          ? `<div class="flex items-center gap-1.5 text-[10px] opacity-80 font-mono-tech mt-1 truncate">
-               <span>${stats.levels} niv</span>
-               <span>·</span>
-               <span>${stats.boxes} cajas</span>
-               <span>·</span>
+        const footerHtml = isBoxItem && item.h >= 54
+          ? `<div class="flex items-center gap-1 text-[10px] opacity-80 font-mono-tech mt-0.5 truncate">
                <span>${stats.components} ítems</span>
              </div>`
-          : '';
+          : (isStorageItem(item) && item.h >= 64
+            ? `<div class="flex items-center gap-1.5 text-[10px] opacity-80 font-mono-tech mt-1 truncate">
+                 <span>${stats.levels} niv</span>
+                 <span>·</span>
+                 <span>${stats.boxes} cajas</span>
+                 <span>·</span>
+                 <span>${stats.components} ítems</span>
+               </div>`
+            : '');
 
         el.innerHTML = `
           <div class="flex items-center justify-between gap-1 min-w-0">
-            <span class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded ${style.badge} truncate">${escapeHtml(item.code)}</span>
+            <span class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded-md ${style.badge} truncate">${escapeHtml(item.code)}</span>
             ${iconSvg}
           </div>
           <div class="mt-0.5 min-w-0">
@@ -831,6 +843,7 @@
         estante:    { code: `EST-${count}`,  name: `Nuevo Estante ${count}`,       w: 220, h: 90,  color: 'indigo',  levels: [{ id: uid('lvl'), name: 'Nivel 1', boxes: [] }] },
         gabinete:   { code: `GAB-${count}`,  name: `Gabinete ${count}`,            w: 150, h: 90,  color: 'emerald', levels: [{ id: uid('lvl'), name: 'Cajón 1', boxes: [] }] },
         armario:    { code: `ARM-${count}`,  name: `Armario ${count}`,             w: 160, h: 100, color: 'violet',  levels: [{ id: uid('lvl'), name: 'Repisa 1', boxes: [] }] },
+        caja:       { code: `CAJA-${count}`, name: `Caja Cartón ${count}`,         w: 100, h: 64,  color: 'orange',  levels: [{ id: uid('lvl'), name: 'Interior', boxes: [{ id: uid('box'), code: `CAJA-${count}`, name: `Contenido Caja ${count}`, components: [] }] }] },
         mesa:       { code: `MESA-${count}`, name: `Mesa de Trabajo ${count}`,     w: 280, h: 120, color: 'amber',   levels: [] },
         referencia: { code: `REF-${count}`,  name: `Punto de Referencia ${count}`, w: 150, h: 44,  color: 'slate',   levels: [] }
       }[type];
@@ -894,6 +907,16 @@
         state.panelTab = preferredTab;
       } else {
         state.panelTab = state.mode === 'edit' ? 'properties' : (isStorageItem(item) ? 'inventory' : 'properties');
+      }
+      // Si es una caja de cartón con una sola caja interna, abrir directamente sus componentes en modo consulta
+      if (
+        item.type === 'caja' &&
+        state.panelTab === 'inventory' &&
+        !state.selectedBoxId &&
+        item.levels?.length === 1 &&
+        item.levels[0].boxes?.length === 1
+      ) {
+        state.selectedBoxId = item.levels[0].boxes[0].id;
       }
       document.getElementById('sidePanel').classList.remove('hidden');
       renderMap();
