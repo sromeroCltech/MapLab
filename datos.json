@@ -1150,6 +1150,48 @@
                   "qty": 1,
                   "category": "herramientas",
                   "notes": ""
+                },
+                {
+                  "id": "cmp_mxnb0gv8_hlvwz",
+                  "name": "Cintas",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxndrmnp_lw1sd",
+                  "name": "cortafrios",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxndt6yz_qv1fe",
+                  "name": "limpiador",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxndtnj6_b0l5d",
+                  "name": "llaves bristol",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxndxln1_a294i",
+                  "name": "remachadora",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxndyb1r_aqpjw",
+                  "name": "metro",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
                 }
               ]
             }
@@ -1157,13 +1199,106 @@
         },
         {
           "id": "lvl_mxna1m4a_hp7kj",
-          "name": "Nivel 2",
-          "boxes": []
+          "name": "cajon 1",
+          "boxes": [
+            {
+              "id": "box_mxndzcmc_keehj",
+              "code": "CAJON 1",
+              "name": "A1",
+              "components": [
+                {
+                  "id": "cmp_mxne0puo_jdgom",
+                  "name": "Rodamientos y ejes",
+                  "qty": 1,
+                  "category": "Mecanico",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxne11a8_qnksd",
+                  "name": "martillos",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxne2d6h_9x5z6",
+                  "name": "pinzas de presión",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxne3bcm_gqsfd",
+                  "name": "EJES",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxne4o0d_ou3a5",
+                  "name": "Pinza para anillos seeger",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxne502t_9uket",
+                  "name": "hombre solo",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "lvl_mxna1ph0_8d7uf",
-          "name": "Nivel 3",
-          "boxes": []
+          "name": "cajon 2",
+          "boxes": [
+            {
+              "id": "box_mxne5yit_peadl",
+              "code": "CAJON-2",
+              "name": "cajon 2",
+              "components": [
+                {
+                  "id": "cmp_mxnebcur_6aq7q",
+                  "name": "impresoras internas",
+                  "qty": 1,
+                  "category": "electronico SKL180",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxnec0a2_pzx7g",
+                  "name": "lijas",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxnf9365_73yxh",
+                  "name": "partes de motortol",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxnf9e7x_x1s06",
+                  "name": "trapos",
+                  "qty": 1,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxnf9v5x_b2o4d",
+                  "name": "manguera minibanda",
+                  "qty": 1,
+                  "category": "Mecanico Estacion",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1183,7 +1318,110 @@
         {
           "id": "lvl_mxj4dwdg_wuozf",
           "name": "Repisa 1",
-          "boxes": []
+          "boxes": [
+            {
+              "id": "box_mxnfilo2_q4bci",
+              "code": "CAJA-1",
+              "name": "PLA",
+              "components": [
+                {
+                  "id": "cmp_mxnfj33t_kitkl",
+                  "name": "PLA",
+                  "qty": 2,
+                  "category": "Impresoras",
+                  "notes": "rollos pla"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxnfn27s_pqikg",
+          "name": "Nivel 2",
+          "boxes": [
+            {
+              "id": "box_mxnfn6ls_enle8",
+              "code": "CAJA-2",
+              "name": "Tubos",
+              "components": [
+                {
+                  "id": "cmp_mxnfnmnc_2skk0",
+                  "name": "Tubos de muestra de sangre",
+                  "qty": 1,
+                  "category": "tubos",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxnfnr80_7ouni",
+          "name": "Nivel 3",
+          "boxes": [
+            {
+              "id": "box_mxnfrrgo_ycx0t",
+              "code": "CAJA-3",
+              "name": "Nivel 3",
+              "components": [
+                {
+                  "id": "cmp_mxnftb00_xx8oz",
+                  "name": "Taladros",
+                  "qty": 3,
+                  "category": "herramientas",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxng5ryn_xqzn9",
+                  "name": "extenciones, multitomas",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxng6hnp_kq9km",
+                  "name": "fuente regulable 9v",
+                  "qty": 1,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxnfnsyh_1rmgr",
+          "name": "Nivel 4",
+          "boxes": [
+            {
+              "id": "box_mxng717f_x4zut",
+              "code": "CAJA-4",
+              "name": "cargadores",
+              "components": [
+                {
+                  "id": "cmp_mxng8fy6_cdda0",
+                  "name": "Fuente 12v",
+                  "qty": 4,
+                  "category": "electronica",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxng8rdh_eg6lg",
+                  "name": "Fuente 20-24v",
+                  "qty": 10,
+                  "category": "electronica",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxng9g7d_na6j0",
+                  "name": "cables de cargadores",
+                  "qty": 9,
+                  "category": "electronica",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1202,8 +1440,49 @@
       "levels": [
         {
           "id": "lvl_mxj4ephw_zz8cf",
-          "name": "Repisa 1",
-          "boxes": []
+          "name": "Nivel1",
+          "boxes": [
+            {
+              "id": "box_mxngn4sf_odvdy",
+              "code": "CAJA-1",
+              "name": "pulidora",
+              "components": []
+            }
+          ]
+        },
+        {
+          "id": "lvl_mxngnamn_ytxdx",
+          "name": "Nivel 2",
+          "boxes": [
+            {
+              "id": "box_mxngox4m_hejw3",
+              "code": "CAJA-1",
+              "name": "pedazos de impresiones PLA",
+              "components": [
+                {
+                  "id": "cmp_mxngpatp_byrf5",
+                  "name": "Impresiones 3D varios",
+                  "qty": 1,
+                  "category": "Impresoras",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxngpmk5_377op",
+                  "name": "impresora de etiquetas",
+                  "qty": 1,
+                  "category": "Impresoras",
+                  "notes": ""
+                },
+                {
+                  "id": "cmp_mxngq45q_d9u00",
+                  "name": "Motor AC Banda",
+                  "qty": 1,
+                  "category": "motores",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
         }
       ]
     },
