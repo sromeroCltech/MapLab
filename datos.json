@@ -1644,6 +1644,33 @@
           ]
         }
       ]
+    },
+    {
+      "id": "item_mxnhm1nz_nsylg",
+      "code": "CAJA-1",
+      "name": "Caja Cartón 1",
+      "type": "caja",
+      "color": "orange",
+      "x": 200,
+      "y": 220,
+      "w": 100,
+      "h": 64,
+      "rotation": 0,
+      "notes": "",
+      "levels": [
+        {
+          "id": "lvl_mxnhm1nz_86bpu",
+          "name": "Interior",
+          "boxes": [
+            {
+              "id": "box_mxnhm1nz_0jjio",
+              "code": "CAJA-1",
+              "name": "Contenido Caja 1",
+              "components": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }
